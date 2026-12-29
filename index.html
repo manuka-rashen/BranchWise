@@ -101,6 +101,9 @@ video{width:100%}textarea{min-height:100px}
 .metrics{margin-bottom:22px;grid-template-columns:repeat(3,1fr)}.metrics h2{font-size:31px}.metric{margin:13px 0;font-size:14px}.metric progress{width:32%;accent-color:#821236}
 .scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#faf7f7}summary{cursor:pointer;margin-top:14px}dialog{overflow-wrap:anywhere}body:has(dialog[open]){overflow:hidden}
 @media(max-width:660px){.metrics{gap:6px}.metrics .card{padding:10px}.metrics .box{display:none}.metrics small{font-size:12px}}
+aside{scrollbar-width:none}aside::-webkit-scrollbar{display:none}
+@media(max-height:800px){.brand{padding-top:16px;padding-bottom:6px}.navtitle{padding-top:16px;padding-bottom:6px}.nav{padding-block:10px}.waves{height:48px;min-height:10px}.switch{padding:8px 12px}}
+@media(max-width:550px){.hero .btn{min-height:47px}.hero{background-position:center,center top}.card{overflow-wrap:break-word}}
 
 </style><style>
 .studio{min-height:100dvh;background:radial-gradient(#451424,#180e16);color:white}
@@ -150,6 +153,12 @@ dialog .time{display:inline-block;font:14px monospace;margin-left:14px}#error:no
 @keyframes feed{50%,60%{transform:translateY(-48%) scale(.98);clip-path:inset(55% 0 0)}}
 @media(max-width:660px){.bar{gap:7px;font-size:13px}.bar .grow{font-size:15px}.bar span{display:none}.hot{font-size:0;padding:7px;gap:0}.hot svg{width:15px;height:15px}.hot.docs{left:47%}.hot.count{right:10%}.tool{width:44%;padding:12px 6px;font-size:13px}.console{padding:22px 15px}.console h2{font-size:17px}.mat{font-size:7px}.exit{padding:7px 10px}.slip em{font-size:20px}.paper{overflow:hidden}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Isolate the physical work surface from the image plane and station controls. */
+.room{transform:translateZ(-100px) scale(1.1)}
+.mat{transform:translateZ(14px) rotateX(35deg)}
+.desk .hot{transform:translateZ(110px) scale(.9)}
+.hot.pc{left:12%}.hot.printer{left:7%;top:79%}.hot.count{right:8%}.hot.docs{top:73%;left:42%}
+@media(max-width:660px){.hot.docs{left:46%}.hot.count{right:12%}.hot.printer{left:9%}}
 
 </style>
 </head><body><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
@@ -181,6 +190,7 @@ const icons={
  "LifeBuoy": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.93 4.93 4.24 4.24\"/><path d=\"m14.83 9.17 4.24-4.24\"/><path d=\"m14.83 14.83 4.24 4.24\"/><path d=\"m9.17 14.83-4.24 4.24\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>",
  "Users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>",
  "Settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+ "X": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
  "GraduationCap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>",
  "Presentation": "<path d=\"M2 3h20\"/><path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\"/><path d=\"m7 21 5-5 5 5\"/>",
  "ShieldCheck": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>",
@@ -334,9 +344,9 @@ function render(){
  <button class="switch" onclick="roles()">${ico('Layers',21)}<span class="grow"><small>Workspace</small>${role}</span>${ico('ChevronsUpDown',16)}</button></aside>
  <button class="shade" aria-label="Close menu" onclick="document.querySelector('aside').classList.remove('open')"></button>
  <main><header>${btn('<span class="sr">Menu</span>',"document.querySelector('aside').classList.add('open')",'Menu','circle mobile')}<div class="crumb row"><span>${role} portal</span>${ico('ChevronRight',15)}<b>${page}</b></div>
- <div class="grow"></div>${btn('<span>Search</span><kbd>⌘ K</kbd>','search()','Search','search')}
+ <div class="grow"></div>${btn('<span class="sr">Search BranchWise</span><span>Search</span><kbd>⌘ K</kbd>','search()','Search','search')}
  ${btn('<span class="sr">Notifications</span>','alerts()','Bell','circle bell')}
- <button class="profile" onclick="roles()"><span class="avatar">${esc(nm.split(' ').map(n=>n[0]).join('').slice(0,2))}</span><b>${esc(nm)}</b>${ico('ChevronDown',15)}</button></header>
+ <button aria-label="Switch workspace" class="profile" onclick="roles()"><span class="avatar">${esc(nm.split(' ').map(n=>n[0]).join('').slice(0,2))}</span><b>${esc(nm)}</b>${ico('ChevronDown',15)}</button></header>
  <div class="stage">${page==='Training manual'?manual():page==='Help centre'?help():learn?learnerPage():staffPage()}
  <footer>BranchWise by Manuka Rashen &nbsp;·&nbsp; Fictional training environment &nbsp;·&nbsp; Saved on this device</footer></div></main>`
 }
@@ -355,7 +365,7 @@ function dashboard(){
  <div class="stack">${ring()}<section class="card coach"><div class="row">${ico('Sparkles',23)}<h2>Learning companion</h2></div><p>Ask about a counter procedure or get a hint before you practise.</p>${btn('Ask a question '+ico('ArrowUpRight',16),'coach()','','btn light')}</section>
  <section class="card"><h2>Quick links</h2>${item('ClipboardCheck','Knowledge check','Test your starting point','quiz(true)',3)}${item('NotebookText','Training manual','Counter procedures',"go('Training manual')",2)}</section></div></div>`
 }
-function ring(){return `<section class="card"><h2>Course progress</h2><div class="ringrow"><div class="ring" style="--p:${percent()}%"><strong>${percent()}%</strong></div><div class="legend">${[['Lessons',data().read.length,7],['Quiz',+(best()>=80),1],['Practicals',+passed(0)+ +passed(1),2]].map(([t,n,v])=>`<div class="row"><i></i><span class="grow">${t}</span><b>${n}/${v}</b></div>`).join('')}</div></div>${link('View progress '+ico('ArrowRight',15),"go('My progress')")}</section>`}
+function ring(){return `<section class="card"><h2>Course progress</h2><div class="ringrow"><div class="ring" style="--p:${percent()}%"><strong>${percent()}%</strong></div><div class="legend">${[['Lessons',data().read.length,7],['Quiz',+(best()>=80),1],['Practicals',+passed(0)+ +passed(1),2]].map(([t,n,v])=>`<div class="row"><i></i><span class="grow">${t}</span><b>${n}/${v}</b></div>`).join('')}</div></div>${link(page==='My progress'?'Go to assessments':'View progress '+ico('ArrowRight',15),page==='My progress'?"go('Assessments')":"go('My progress')")}</section>`}
 function path(){return lessons.map(([ic,t,s,d],i)=>item(ic,t,`Lesson ${i+1} &nbsp;·&nbsp; ${d}`,`lesson(${i})`,i,data().read.includes(i)?'<span class="tag green">Completed</span>':i===lessons.findIndex((_,j)=>!data().read.includes(j))?'<span class="tag">Up next</span>':'')).join('')}
 function lesson(i){
  const [ic,t,s,d,parts]=lessons[i]
