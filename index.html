@@ -117,11 +117,6 @@ aside{scrollbar-width:none}aside::-webkit-scrollbar{display:none}
 .hot{position:absolute;background:#260d19db;box-shadow:0 2px 12px #0004;border-radius:25px;font-size:13px}
 .hot.pc{left:9%;top:54%}.hot.docs{left:41%;top:77%}.hot.count{right:4%;top:63%}.hot.printer{left:3%;top:83%}
 .current,.tool:hover,.hot:hover,.exit:hover{background:#ffda8d;color:#410c20;border-color:#fff1c5;box-shadow:0 0 0 4px #ffda8d35}
-.mat{position:absolute;inset:63% 28% 0;transform:rotateX(39deg) translateZ(6px);font-size:clamp(9px,1.25vw,18px)}
-.paper{width:58%;height:93%;padding:4%;transform:rotateZ(-7deg);background:ivory;color:#502134;box-shadow:0 5px 6px #1809139c;font-weight:bold}
-.paper hr{margin:2%;border-top:1px solid #888}.paper em{font:1.2em Pen;color:#19468e}
-.bundle{position:absolute;left:62%;width:35%;height:50%;top:19%;transform:rotateZ(13deg)}
-.bundle i{position:absolute;inset:0;background:linear-gradient(100deg,#c5dddd,#b3cfa5 42%,#f9edc6 43% 57%,#bfdcb7 58%,#94bbbb);border:3px double #2a745699;color:#2a5449;box-shadow:0 3px 4px #0006;padding:3%;font:bold .87em Georgia}
 .console{max-width:1120px;margin:auto;background:none}
 .console small{color:var(--gold);font-size:11px;letter-spacing:2px;margin:0 0 6px}
 .console h2{font-size:19px;letter-spacing:-.015em}.tools{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.tool{flex:auto}#notice{color:#ffdb8b;margin:9px 0 0}
@@ -136,29 +131,22 @@ aside{scrollbar-width:none}aside::-webkit-scrollbar{display:none}
 .legacy p{color:#242328}.legacy summary{cursor:pointer;text-decoration:underline}.opgrid,.signs{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 .signs div{background:white;border:2px inset;padding:8px}.signs em{display:block;margin:12px 0}
 dialog .time{display:inline-block;font:14px monospace;margin-left:14px}#error:not(:empty){background:#fff2cd;padding:10px;color:#83132d;margin-top:14px}
-.perspective{display:grid;place-items:center;perspective:770px;height:234px;background:radial-gradient(#fff,#e9e5df);margin-bottom:18px;overflow:hidden}
-.machine{width:210px;height:115px;transform:rotateX(-24deg) rotateY(-26deg) translateY(13px);position:relative}
-.machine>div{position:absolute;border:1px solid #a79e94;backface-visibility:hidden}
-.face{inset:0;background:linear-gradient(#e9e6df,#c2b8af);transform:translateZ(60px);border-radius:6px;box-shadow:0 9px 9px #29180230}
-.side{width:120px;right:-60px;height:100%;background:#ada39a;transform:rotateY(90deg)}
-.top{width:100%;height:120px;top:-60px;background:linear-gradient(#eee 15%,#242223 16% 58%,#eee 59%);transform:rotateX(90deg)}
-#lcd{display:block;background:#1a262b;color:#65ffe7;margin:6px auto;width:90px;text-align:center;font:30px monospace;letter-spacing:4px;border:3px inset #777}
-.slot{width:80%;height:42%;margin:auto;border:4px inset #888;background:repeating-linear-gradient(90deg,#212121 0 16px,#4f4a49 17px 33px)}
-.note{width:145px;height:72px;left:32px;top:-58px;background:#b0d3b5;color:#255342;text-align:center;padding-top:10px;font:bold 15px Georgia;transform:translateZ(-7px) rotateX(-15deg)}
-.running .note{animation:notes .22s linear infinite}
-@keyframes notes{0%{transform:translateY(-10px)}40%{transform:translateY(56px)}70%{transform:translate3d(0,105px,30px) rotateX(85deg)}100%{transform:translate3d(0,105px,100px) rotateX(85deg)}}
-.printerunit{background:linear-gradient(#ece8e0,#b2aca5);padding:14px;text-align:center;border-radius:8px;box-shadow:0 6px 9px #0002;position:relative;z-index:1}
-.printerunit div{margin:10px 0;background:#1b1917;height:13px;border:3px inset}
-.feed{animation:feed 1.65s ease-in-out}
-@keyframes feed{50%,60%{transform:translateY(-48%) scale(.98);clip-path:inset(55% 0 0)}}
 @media(max-width:660px){.bar{gap:7px;font-size:13px}.bar .grow{font-size:15px}.bar span{display:none}.hot{font-size:0;padding:7px;gap:0}.hot svg{width:15px;height:15px}.hot.docs{left:47%}.hot.count{right:10%}.tool{width:44%;padding:12px 6px;font-size:13px}.console{padding:22px 15px}.console h2{font-size:17px}.mat{font-size:7px}.exit{padding:7px 10px}.slip em{font-size:20px}.paper{overflow:hidden}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* Isolate the physical work surface from the image plane and station controls. */
-.room{transform:translateZ(-100px) scale(1.1)}
-.mat{transform:translateZ(14px) rotateX(35deg)}
-.desk .hot{transform:translateZ(110px) scale(.9)}
-.hot.pc{left:12%}.hot.printer{left:7%;top:79%}.hot.count{right:8%}.hot.docs{top:73%;left:42%}
-@media(max-width:660px){.hot.docs{left:46%}.hot.count{right:12%}.hot.printer{left:9%}}
+
+.desk{transform-style:flat;overflow:hidden}.desk canvas{display:block;position:absolute;width:100%;height:100%;inset:0}
+.desk .hot{transform:translate(-50%,-50%);transition:opacity .16s;right:auto;white-space:nowrap}
+.desk .pc{left:18%;top:34%}.desk .printer{left:13%;top:69%}.desk .docs{top:63%;left:43%}.desk .count{left:84%;top:39%}
+.desk .exchange{left:51%;top:39%}.desk .cashGrip{left:61%;top:65%;font-size:0;padding:7px;gap:0}
+.busy .hot{opacity:0;pointer-events:none}.busy .tool,.busy .console .exit,.busy .bar .exit:first-child{opacity:.54;cursor:progress}
+#notice{font-size:14px;min-height:18px}.bar #audioBtn span{color:inherit;font-size:13px}.time{font-variant-numeric:tabular-nums}
+.countResult{border:7px solid #39393f;border-radius:10px;background:#18282d;color:#85f4e1;display:flex;gap:12px;align-items:center;padding:12px 18px}
+.countResult small{color:inherit;flex:auto;letter-spacing:1px}.countResult strong{font:bold 38px monospace}
+@media(max-width:660px){.desk .cashGrip{left:63%;top:63%}.bar{padding:10px}.bar .grow{font-size:13px}.bar .exit{padding:8px}.bar>.exit:first-child{font-size:0;gap:0}.bar .time{font-size:14px}.console .tools{gap:8px}}
+
+.desk canvas+.room{display:none}.desk.holding .hot{opacity:0;pointer-events:none}
+.desk canvas{touch-action:pan-y}.desk.movable canvas{touch-action:none;cursor:grab}.desk.holding canvas{cursor:grabbing}
+
 
 </style>
 </head><body><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
@@ -326,11 +314,20 @@ function pop(title,body,c=''){
  if(!m.open)m.showModal();m.scrollTop=0
 }
 function boot(){connectLms();
+ document.addEventListener('keydown',e=>{
+  if(sim&&e.key.length===1&&e.target.tagName==='INPUT')foley.fx('tap')
+ })
+ document.addEventListener('click',e=>{
+  if(sim&&e.target.closest?.('.legacy button'))foley.fx('tap')
+ },true)
+ document.addEventListener('close',e=>{
+  if(e.target===$('#modal')&&sim&&rig&&!playing&&!e.target.open)rig.frame('idle',0)
+ },true)
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('aside')?.classList.remove('open')}
  if(e.key.toLowerCase()==='k'&&(e.metaKey||e.ctrlKey)&&!sim){e.preventDefault();search()}})
  render()
 }
-function go(p){page=p;sim=null;closeModal();render();window.scrollTo(0,0)}
+function go(p){if(sim)endDesk();page=p;sim=null;closeModal();render();window.scrollTo(0,0)}
 function workspace(r,id=0){role=r;uid=id;go(navs[role][0][0])}
 function roles(){pop('Switch workspace',`<p>Explore the same training programme from each role. Changes stay in this browser.</p>${Object.keys(navs).map((r,i)=>item(['GraduationCap','Presentation','ShieldCheck'][i],r,['Take lessons and practise at the counter','Author content and review outcomes','Manage access, reports and settings'][i],`workspace('${r}')`,i)).join('')}<h3>Learner profiles</h3>${state.users.map((u,i)=>u.active&&u.role==='Learner'?item('UserRound',esc(u.name),esc(u.branch),`workspace('Learner',${i})`,1):'').join('')}`)}
 function item(ic,t,s,a,i,tail=''){return `<button class="entry" onclick="${a}">${box(ic,i)}<span class="grow"><b>${t}</b><small>${s}</small></span>${tail}${ico('ChevronRight',17)}</button>`}
@@ -428,15 +425,649 @@ function demoVideo(){pop('Cash deposit walkthrough','<video src="data:video/mp4;
 
 
 </script><script>
+// workstation.js
+// An original first-person teller workstation. Right-handed coordinates in centimetres.
+// One triangle stream serves WebGL and the small software rasterizer for older devices.
+function workstation(canvas,env,session) {
+ const {sin,cos,PI,min,max,abs,sqrt,round,floor}=Math,TAU=PI*2
+ const clamp=x=>max(0,min(1,x)),mix=(a,b,k)=>a+(b-a)*k,ease=x=>(x=clamp(x),x*x*(3-2*x))
+ const smooth=(x,a,b)=>ease((x-a)/(b-a))
+ const blend=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t))
+ const {id,amount,acc,op,outgoing,incoming}=session
+ const n=floor(amount/5000)-1,m=(amount-5000*n)/1000,total=n+m
+ const mat=([x=0,y=0,z=0,yaw=0,p=0,r=0])=>{
+  let u=cos(yaw),v=sin(yaw),a=cos(p),b=sin(p),s=sin(r),c=cos(r)
+  return [u*c-v*b*s,v*c+u*b*s,-a*s,-v*a,u*a,b,u*s+v*b*c,v*s-u*b*c,a*c,x,y,z]
+ }
+ const coord=(M,x,y,z,n=1)=>[0,1,2].map(i=>M[i]*x+M[i+3]*y+M[i+6]*z+M[i+9]*n)
+ const group=(M,P)=>{let N=mat(P);if(!M)return N
+  let R=[];for(let j=0;j<12;j+=3)R.push(...coord(M,N[j],N[j+1],N[j+2],j===9?1:0));return R}
+ const identity=mat([]),data=new Float32Array(1300000)
+ let at=0,gl=null,texture,context,buffer,program,software,blending=false
+ let fx,fy,zoom,cx,cy,camx,camy,camz
+ const pitch=.406,sp=sin(pitch),cp=cos(pitch)
+ function camera(x=0,y=0,z=0,mag=1,px=450,py=253.125){
+  camx=x;camy=y-64;camz=z+48;zoom=mag;fx=fy=720*mag;cx=450+(450-px)*mag;cy=253.125+(253.125-py)*mag
+ }
+ function project(x,y,z){
+  x-=camx;y-=camy;z-=camz
+  const d=max(.001,y*cp-z*sp)
+  return [cx+fx*x/d,cy-fy*(z*cp+y*sp)/d,d]
+ }
+ const gpu=()=>{try{
+  gl=canvas.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:true})
+  if(!gl||!gl.createShader){gl=null;return}
+  program=gl.createProgram()
+  const compile=(t,code)=>{let sh=gl.createShader(t);gl.shaderSource(sh,code);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(program,sh)}
+  compile(gl.VERTEX_SHADER,`attribute vec3 point, light;attribute vec2 uv;varying vec3 color;varying vec2 tex;
+  void main(){color=light;tex=uv;float d=point.z;gl_Position=vec4((point.x/450.-1.)*d,(1.-point.y/253.125)*d,d-2.,d);}`)
+  compile(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 color;varying vec2 tex;uniform sampler2D atlas;
+  void main(){vec4 c=tex.x<0.?vec4(1.):texture2D(atlas,tex);if(c.a<.01)discard;gl_FragColor=vec4(c.rgb*color,c.a);}`)
+  gl.linkProgram(program)
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Shader unavailable')
+  gl.useProgram(program);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
+  ;['point','light','uv'].forEach((name,i)=>{let a=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,i===2?2:3,gl.FLOAT,false,32,i*12)})
+  texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+ }catch(e){gl=null}}
+ gpu()
+ const paint=document.createElement('canvas');paint.width=paint.height=2048
+ const pen=paint.getContext('2d'),tiles={}
+ function tile(name,x,y,w,h,draw){
+  tiles[name]=[x+1,y+1,w-2,h-2];pen.save();pen.translate(x,y);pen.beginPath();pen.rect(0,0,w,h);pen.clip();draw(pen,w,h);pen.restore()
+ }
+ function label(str,x,y,size,col='#342936',font='Arial',weight='bold'){
+  pen.fillStyle=col;pen.font=weight+' '+size+'px '+font;pen.fillText(str,x,y)
+ }
+ const rect=(x,y,w,h,c)=>{pen.fillStyle=c;pen.fillRect(x,y,w,h)}
+ const disk=(x,y,r,c)=>{pen.fillStyle=c;pen.beginPath();pen.arc(x,y,r,0,TAU);pen.fill()}
+ function card(stamped){
+  return (c,w,h)=>{
+   rect(0,0,w,h,outgoing?'#cbe5ff':'#fffdf5')
+   rect(0,0,w,64,'#771734');label('CRESTWORTH BANK',18,45,37,'#fff5da','Georgia')
+   label(operations[op].toUpperCase(),18,114,26,'#771734')
+   label('TRAINING ONLY',329,110,19)
+   for(let y=140;y<h;y+=52)rect(14,y,480,2,'#d4ad9d')
+   label(id===6?'Consumer':id===7?'Card ref.':'Account',20,179,23);label(acc,180,181,38,'#294787','Pen')
+   label('Name',20,230,23);label('Nimali Silva',180,232,38,'#294787','Pen')
+   label(id===5?'Passbook':'Amount',20,282,23);label(id===5?'PB213':'Rs. '+money(amount),180,284,38,'#294787','Pen')
+   label('Signature',20,333,23);label(id===4?'K. Wimal':'N. Silva',180,336,42,'#294787','Pen')
+   if(stamped)label(session.ref+'   ·   T03    '+(outgoing?'DR':'CR'),148,388,22,'#372534','monospace')
+  }
+ }
+ let seed=555
+ function noise(){seed=seed*16807%2147483647;return seed/2147483647}
+ const upload=()=>{if(gl){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,paint);gl.generateMipmap(gl.TEXTURE_2D)}else texture=pen.getImageData(0,0,2048,2048).data}
+ function artwork(){
+  tile('bank',0,0,1672,942,(c,w,h)=>c.drawImage(env,0,0,w,h))
+  tile('slip',0,950,512,410,card(false));tile('printed',512,950,512,410,card(true))
+  tile('shadow',1690,0,340,340,(c,w,h)=>{let b=c.createRadialGradient(w/2,h/2,3,w/2,h/2,169)
+   b.addColorStop(0,'#200d09a8');b.addColorStop(.6,'#210a0842');b.addColorStop(1,'#210d0800');rect(0,0,w,h,b)})
+  for(let i=0;i<2;i++)tile('note'+i,1024+512*i,950,512,246,(c,w,h)=>{
+   let col=i?'#49316e':'#215852',bg=i?'#e5d3ef':'#c6e4cb',v=i?'5000':'1000'
+   rect(0,0,w,h,bg)
+   for(let j=0;j<240;j++){c.strokeStyle=col+'34';c.beginPath();c.ellipse(250,122,100+noise()*42,24+j%14,j/37,0,TAU);c.stroke()}
+   for(let j=0;j<10;j++){c.strokeStyle=col+'5e';c.strokeRect(6+j,6+j,w-12-2*j,h-12-2*j)}
+   rect(372,0,15,h,'#c8a358a8');disk(99,119,65,col);disk(99,119,58,bg)
+   for(let j=0;j<12;j++){c.fillStyle=col;c.beginPath();c.ellipse(99,119,46,6,j/12*PI,0,TAU);c.fill()}
+   label('CRESTWORTH',25,43,24,col,'Georgia');label('TRAINING  •  LKR',303,43,20,col)
+   label(v,292,181,81,col,'Georgia');label('SPECIMEN',28,221,25,col);label(v,419,223,25,col)
+  })
+  tile('screen',0,1380,720,460,(c,w,h)=>{
+   rect(0,0,w,h,'#d4d5d9');rect(0,0,w,52,'#701630');label('TellerPro   /   Training',20,36,30,'#fff')
+   label('File      Teller      Payments      Reports      Help',22,87,23)
+   for(let i=0;i<5;i++){rect(22,113+i*59,245,50,'#aaa');rect(21,111+i*59,242,47,'#fafafa');label(operations[i],34,142+i*59,22)}
+   rect(285,110,410,280,'#eee');label('Cash desk  03',304,157,31,'#63152a');label('Crestworth Bank',304,213,26)
+   label('LKR     /     T03',304,258,22);rect(314,305,18,18,'#328164');label('Connected',346,323,20)
+   rect(0,419,w,41,'#a7abb0');label('Training session',19,447,21)
+  })
+  tile('cloth',730,1380,1010,638,(c,w,h)=>{
+   rect(0,0,w,h,'#6e132b')
+   for(let i=0;i<125000;i++){let v=noise();rect(noise()*w,noise()*h,1+v*2,1,v>.5?'#2d00082c':'#ffd79e23')}
+   c.strokeStyle='#e2ad70';c.lineWidth=2.5;c.setLineDash([7,5]);c.strokeRect(10,10,w-20,h-20)
+  })
+  tile('stone',1750,1380,292,650,(c,w,h)=>{
+   rect(0,0,w,h,'#edcfb6');for(let i=0;i<22000;i++)rect(noise()*w,noise()*h,1+noise(),1+noise(),noise()>.5?'#98543228':'#fffdec50')
+  })
+  tile('watch',1690,355,320,320,(c,w,h)=>{
+    disk(160,160,160,'#191e23');c.translate(160,160)
+    for(let i=0;i<60;i++){rect(-1,-147,3,i%5===0?23:8,'#f6dba1');c.rotate(PI/30)}
+    rect(-5,-95,9,98,'#fff2c3');c.rotate(1.24);rect(-6,-76,12,80,'#fff');c.rotate(1.9);rect(-2,-119,4,129,'#f78c56');disk(0,0,10,'#ffcb7c')
+  })
+  tile('counter',1040,1210,388,100,()=>{rect(0,0,388,100,'#283139');label('CW   •   COUNT   03',24,67,36,'#fff')})
+  tile('printer',1456,1210,510,100,()=>{rect(0,0,510,100,'#30343a');label('CRESTWORTH    /    PRINT',20,67,35,'#fff')})
+  tile('keys',0,1850,700,185,(c,w,h)=>{
+   rect(0,0,w,h,'#26212a')
+   for(let r=0;r<5;r++)for(let i=0;i<17;i++){
+    if(r===4&&i>=4&&i<=9)continue
+    let x=4+i*41,y=r*36+4
+    rect(x,y,r===4&&i===3?282:36,30,'#565358');rect(x,y+1,r===4&&i===3?282:36,23,'#37343b')
+    label(('1234567890-=   123QWERTYUIOP[]   456ASDFGHJKL;    789ZXCVBNM,./      0')[r*18+i]||'',x+8,y+17,14,'#eee')
+   }
+  })
+  upload()
+ }
+ artwork()
+ // Project lit vertices into the image plane, retaining depth for perspective-correct mapping.
+ const colors={}
+ function rgb(c){if(Array.isArray(c))return c;if(!colors[c])colors[c]=[c>>16&255,c>>8&255,c&255].map(v=>v/255);return colors[c]}
+ function vert(p,c,u=-1,v=-1){
+  data[at++]=p[0];data[at++]=p[1];data[at++]=p[2];data[at++]=c[0];data[at++]=c[1];data[at++]=c[2];data[at++]=u;data[at++]=v
+ }
+ function quad(a,b,c,d,col,t){
+  let [x,y,w,h]=tiles[t]||[-2048,-2048,0,0],u=x/2048,v=y/2048,r=(x+w)/2048,s=(y+h)/2048
+  vert(a,col,u,v);vert(b,col,r,v);vert(c,col,r,s);vert(a,col,u,v);vert(c,col,r,s);vert(d,col,u,s)
+ }
+ const pt=(M,x,y,z)=>project(...coord(M,x,y,z))
+ function facing(M,pos,w,h,t,k=1){
+  let A=group(M,pos),x=w/2,y=h/2
+  quad(pt(A,-x,y,0),pt(A,x,y,0),pt(A,x,-y,0),pt(A,-x,-y,0),[k,k,k],t)
+ }
+ function shade(M,c,x,y,z,g=1){
+  const [nx,ny,nz]=coord(M,x,y,z,0),v=max(0,-nx*.62-ny*.3+nz*.72)
+  const l=.53+.42*v+.17*nz+.08*nx,hi=g*.14*Math.pow(max(0,-nx*.37-ny*.63+nz*.68),20)
+  return [c[0]*l+hi,c[1]*(l-.018)+hi,c[2]*(l-.015)+hi]
+ }
+ function block(M,pos,w,h,d,col){
+  const A=group(M,pos),c=rgb(col),x=w/2,y=h/2,z=d/2
+  let a=pt(A,-x,-y,z),b=pt(A,x,-y,z),e=pt(A,-x,y,z),f=pt(A,x,y,z),a1=pt(A,-x,-y,-z),b1=pt(A,x,-y,-z),e1=pt(A,-x,y,-z),f1=pt(A,x,y,-z)
+  quad(e,f,b,a,shade(A,c,0,0,1));quad(a,b,b1,a1,shade(A,c,0,-1,0));quad(b,f,f1,b1,shade(A,c,1,0,0));quad(e,a,a1,e1,shade(A,c,-1,0,0));quad(f,e,e1,f1,shade(A,c,0,1,0));quad(e1,f1,b1,a1,shade(A,c,0,0,-1))
+ }
+ // Continuous lofts through elliptical cross sections, including knuckles, joints and fingertips.
+ function loft(M,rows,color,segments=16,shine=1){
+  let prev,base=rgb(color)
+  for(let i=0;i<rows.length;i++){
+   const [x,y,z,w,h,q=1]=rows[i],r=rows[max(i-1,0)],s=rows[min(i+1,rows.length-1)]
+   const dz=s[2]-r[2],dy=s[1]-r[1],length=Math.hypot(dz,dy)||1,uy=dy/length,uz=dz/length
+   const cur=[]
+   for(let j=0;j<segments;j++){
+    const a=j*TAU/segments,u=cos(a),v=sin(a)
+    let dr=-((s[3]-r[3])*u*u+(s[4]-r[4])*v*v)/length
+    let len=sqrt(1+dr*dr),normal=[u/len,(dr*uy-v*uz)/len,(dr*uz+v*uy)/len]
+    const c=shade(M,base,...normal,shine)
+    cur.push([pt(M,x+w*u,y-h*v*uz,z+h*v*uy),c.map(x=>x*q)])
+   }
+   if(prev)for(let j=0;j<segments;j++){
+    const k=(j+1)%segments
+    vert(...prev[j]);vert(...cur[j]);vert(...cur[k]);vert(...prev[j]);vert(...cur[k]);vert(...prev[k])
+   }
+   prev=cur
+  }
+ }
+ function tube(M,P,r,len,c,N=24){
+  const h=len/2
+  loft(group(M,P),[[0,-h-.01,0,0,0],[0,-h,0,r,r],[0,h,0,r,r],[0,h+.01,0,0,0]],c,N,1.7)
+ }
+ function shadow(x,y,w,h,z=.2){facing(identity,[x,y,z],w,h,'shadow')}
+
+ const skin=0xd38b62,steel=0xc3b9a8,ash=0xeee6d9,black=0x23232a
+ function fingers(M,side,curl){
+  const spans=[7.55,8.25,7.7,6.05],width=[1.05,1.07,.98,.83]
+  for(let f=0;f<4;f++){
+   let l=spans[f],w=width[f],k=curl*(.53+f*.1),x=[-2.93,-.94,1.01,2.77][f]*side
+   let A=group(M,[x,[8.2,8.5,8.1,7.6][f],-.04,-x*(.055-.036*curl)])
+   const rows=[],parts=[[0,.93,.94],[.10,1,.93],[.17,.98,1.02],[.28,.91,.98],[.4,.89,.98],[.47,.93,1],[.49,.92,.91],[.51,.93,.99],[.55,.91,1],[.65,.82,.97],[.73,.80,.97],[.75,.82,.92],[.78,.82,1],[.86,.78,1],[.93,.71,.98],[.974,.51,1],[1,.03,.9]]
+   let y=0,z=0,last=0,p=0
+   for(const [t,r,q] of parts){
+    p=-.10-k*.38-(.09+k*.95)*smooth(t,.4,.57)-(.05+k*.44)*smooth(t,.68,.84)
+    y+=l*(t-last)*cos(p);z+=l*(t-last)*sin(p);last=t
+    rows.push([0,y,z,w*r,w*r*.91,q])
+   }
+   loft(A,rows,skin,12,.63)
+   let [,ny,nz]=rows[12]
+   const B=group(A,[0,ny-.67*w*sin(p),nz+.67*w*cos(p),0,p])
+   loft(B,[[0,0,0,.04,.01],[0,.16,.025,.42*w,.06],[0,.58,.055,.53*w,.07],[0,1*w,0,.50*w,.055],[0,1.23*w,-.07,.27*w,.04],[0,1.28*w,-.1,0,0]],0xf4b99a,10,1.5)
+  }
+  let A=group(M,[-2.3*side,2.7,-.15,side*(.81-.29*curl),-.13-.12*curl,side*.4])
+  loft(A,[[0,0,0,.9,.9],[0,1.6,.1,1.91,1.7],[0,3.3,0,1.64,1.45],[0,4.4,-.15,1.28,1.18],[.12*side,5.35,-.26,1.25,1.1],[.28*side,6.05,-.3,1.08,1.0,.94],[.6*side,7.1,-.28,1.06,1],[1.0*side,7.72,-.21,.92,.86],[1.25*side,8.22,-.16,.58,.6],[1.3*side,8.42,-.1,0,0]],skin)
+  loft(group(A,[.68*side,6.35,.66,-side*.42]),[[0,0,0,0,0],[0,.35,0,.56,.08],[0,1,.04,.55,.10],[0,1.5,-.03,.45,.05],[0,1.66,-.08,0,0]],0xf6b998,12,1.1)
+ }
+ function hand(side,pose,curl){
+  const M=mat(pose)
+  loft(M,[[0,-65,2.5,6.8,6],[0,-24,1,5.8,5.1],[0,-12,.4,5,4.3],[0,-11,.1,5.3,4.2],[0,-9.4,.21,4.7,3.9],[0,-8.9,.22,5.25,4.15],[0,-7,0,4.82,3.55],[0,-6.6,0,4.69,3.50],[0,-6.2,0,0,0]],0x671532,22,.4)
+  loft(M,[[0,-7.6,0,4.8,3.6],[0,-7.1,0,4.9,3.7],[0,-6.6,0,4.8,3.55],[0,-3.6,0,4.36,3.36],[0,-3.42,0,4.46,3.46],[0,-3.3,0,4.2,3.3],[0,-3.24,0,0,0]],0xf0e3cf,24,.5)
+  loft(M,[[0,-6,0,3.4,2.5,.56],[0,-3.3,0,3.32,2.41,.8],[0,-2,0,3.16,2.24],[0,0,0,3.11,2.16],[0,2,.1,3.58,2.12],[0,4.7,.02,4.3,1.94],[0,6.6,.1,4.39,1.68],[0,8,.21,4.13,1.38],[0,9.1,.08,3.65,1],[0,9.7,0,2.76,.56],[0,9.9,0,0,0]],skin,26,.68)
+  if(side===-1){
+   loft(M,[[0,-2.8,0,3.5,2.61],[0,-2.6,0,3.57,2.68],[0,-.2,0,3.44,2.49],[0,0,0,3.43,2.49]],0x311c19)
+   tube(M,[0,-1.5,2.6,0,PI/2],2.25,.65,0xd4a667,36)
+   tube(M,[0,-1.5,2.98,0,PI/2],2.05,.2,0x14191f,36)
+   facing(M,[0,-1.5,3.10],4,4,'watch')
+  }
+  fingers(M,side,curl)
+ }
+ function furniture(){
+  // Environment at a fixed distance behind the working volume.
+  const bg=(x,y)=>[cx+zoom*(x-450-camx*3.2),cy+zoom*(y-253.125+(camz-49)*3.2),275]
+  quad(bg(-17,0),bg(924,0),bg(924,599),bg(-17,599),[1,1,1],'bank')
+  facing(identity,[0,-10,-.08],226,92,'stone')
+  facing(identity,[0,6,.05],58,44,'cloth')
+  // Terminal, hinged display, keyboard and mouse.
+  const C=mat([-35,25,0,.18])
+  block(C,[0,0,.7],19,10,1.4,black);block(C,[0,0,7],5,4,14,0x47444a)
+  const screen=group(C,[0,0,18.9,0,1.39])
+  block(screen,[0,0,0],39.8,25.6,2.1,black)
+  facing(screen,[0,0,1.11],37.9,23,'screen',1.04)
+  block(screen,[15,-12.2,1.13],.65,.18,.13,0x70edab)
+  block(identity,[-16.6,23,.92,.025],26,7.3,1.55,0x292632)
+  facing(identity,[-16.6,23,1.73,.025],25.6,6.92,'keys')
+  loft(mat([1.1,22,.84,-.06]),[[0,-3,0,0,0],[0,-2,.25,1.75,1],[0,0,.25,2,1.3],[0,2,0,1.9,.95],[0,3,0,0,0]],0x433e46)
+  // Note counter chassis, angled hopper, recessed transport bay and guides.
+  const M=mat([37,17,0,-.27])
+  block(M,[0,0,1],23,19,1.9,0x423f40)
+  block(M,[0,1,2],23.7,17,2.1,ash)
+  block(M,[0,2,8.7],21,10,13,black)
+  for(let i of [-1,1]){
+   block(M,[i*10.63,-.65,8],2.65,16.7,13.7,ash)
+   block(M,[i*10.63,-2,14.7,0,.34],2.65,12.6,4.3,ash)
+   block(M,[i*10.45,5,16.9],3,7,3.9,ash)
+   block(M,[i*7,6.5,19.3,0,-.2],3.7,1.4,9,0x37383d)
+   block(M,[i*8.3,-9.4,4],2.5,1.6,3,ash)
+   for(let j=0;j<7;j++)block(M,[-12,-1+j*.83,7],.1,.32,4.2,0x726c65)
+  }
+  block(M,[0,4.25,15.8],20.4,5.5,1.15,0x151820)
+  block(M,[0,-10,2.6],23.5,1.35,2.6,ash)
+  block(M,[0,-7,2.55],18.45,5.5,.35,0x29232a)
+  const F=group(M,[0,-4.2,14.57,0,1.12])
+  block(F,[0,0,0],20,8.6,3.4,0x353239)
+  block(F,[-1.6,.43,1.78],10.5,4.8,.35,0x11181f)
+  facing(F,[-1.8,-3.06,1.76],8.9,1.7,'counter')
+  for(let i=0;i<3;i++)block(F,[6.8,2.32-i*2,1.84],3.25,1.28,.35,[0xfad883,0xf2dec1,0xed9267][i])
+  // Dot-matrix slip printer, with rollers inside its throat.
+  const P=mat([-39,7.4,0,.16])
+  block(P,[0,0,1],26,15,1.7,black)
+  block(P,[0,0,3.3],26.6,16.2,4.2,0xb8b0aa)
+  block(P,[0,1,7.6],26.4,14,4.3,0xd9d5cc)
+  block(P,[0,1,9.95],25.8,12.4,.58,0xe4ddd3)
+  block(P,[0,-6.24,5.62],22.4,3.5,1.05,0x191922)
+  block(P,[0,-8.13,3.51],22.1,3.8,.75,0xcac5b9)
+  facing(P,[0,.63,10.3],13.3,2.6,'printer')
+  for(let j=0;j<8;j++)block(P,[0,3.1+j*.4,10.31],21,.15,.1,0x827973)
+  block(P,[10,-8.14,2.05],1.5,.2,.7,0x7cff5b)
+  return {M,F,P}
+ }
+ function digit(M,num){
+  const digits=String(num).padStart(3,'0')
+  ;[...digits].forEach((d,i)=>{
+   let code=[63,6,91,79,102,109,125,7,127,111][+d]
+   ;[[0,1.46],[.87,.77],[.87,-.77],[0,-1.46],[-.87,-.77],[-.87,.77],[0,0]].forEach(([x,y],j)=>{
+    if(code&(1<<j))block(M,[x+i*2.6-4.1,y+.4,2.03],x?.22:1.62,x?1.3:.2,.09,[.18,1.54,1.45])
+   })
+  })
+ }
+ function rollers(M,turn){
+  for(let i=-3;i<=3;i++){
+   const A=group(M,[i*2.54,-4.28,7.8,PI/2,0,turn])
+   tube(A,[],2.42,2.45,i%2===0?0x484547:0x201e24,18)
+   for(let j=0;j<9;j++)block(group(A,[0,0,0,0,0,j*TAU/9]),[0,0,2.4],.14,2.36,.12,0x686469)
+  }
+ }
+ function cash(M,size=6,kind=0){
+  if(size<=0)return
+  const h=.115*size
+  block(M,[0,0,h/2],15.7,7.75,h,0xdacdab)
+  for(let i=0;i<min(size,5);i++)facing(M,[0,i*.06,h-.06*i,i*.009],15.84,7.95,'note'+(i===0?kind:i%2))
+ }
+ function ticket(M,ink=false,copy=false){
+  block(M,[0,0,.05],19.6,15,.1,id===5?0x780a30:0xf1dcca)
+  facing(M,[0,0,.14],19.65,15,ink?'printed':'slip',copy?.89:1)
+ }
+
+ // Time-normalised clips. Contact points are specified in the local frames of the props.
+ const leftRest=[-22,-12,3.85,-.43,-.03,.05],rightRest=[22,-12,3.85,.43,-.03,-.05]
+ const paper=[-8.2,8,.28,.086,0,0],stack=[11.85,9,.28,-.13,0,0]
+ function plan(action,t,lookX,lookY){
+  const slide=(a,b)=>smooth(t,a,b),pulse=(a,b,c,d)=>slide(a,b)-slide(c,d)
+  let l=leftRest.slice(),r=rightRest.slice(),lc=.12,rc=.12
+  let cashPos=stack.slice(),doc=paper.slice(),count=0,spin=0,stamped=session.log.some(s=>s.includes('Printing')),removed=false
+  let mag=1,px=450,py=253.125
+  let notes=incoming&&!session.log.some(s=>s.startsWith('Cash reconciled'))||outgoing&&session.posted
+  let held=0,feed=0,done=0,payout=0
+  const zoomTo=(x,y,z,k)=>{mag=mix(1,z,k);px=mix(450,x,k);py=mix(253.125,y,k)}
+  function grab(p,side,k,grip,distance=11){
+   const handPos=coord(mat(p),side*distance,-10,4.7)
+   const pose=[...handPos,p[3]+side*.48,p[4]-.07,-side*.07]
+   if(side===1){r=blend(rightRest,pose,k);rc=.12+grip*.55}
+   else {l=blend(leftRest,pose,k);lc=.12+grip*.55}
+  }
+  if(action==='inspect'){
+   let lift=pulse(.22,.54,.71,1)
+   doc=blend(paper,[-3,-1,14,.01,.58,0],lift)
+   grab(doc,-1,slide(0,.25),slide(.11,.28),12.8)
+   grab(doc,1,pulse(.22,.5,.72,.97),pulse(.34,.54,.66,.93),12.5)
+   zoomTo(409,340,1.36,lift)
+  }else if(action==='keys'){
+   let k=pulse(0,.51,.78,1)
+   l=blend(l,[-19,7,5.6,-.13,-.09-.06*sin(5*PI*t),.04],k);lc+=k*.51
+   r=blend(r,[6.6,6,6.15,.34,-.11,-.08],k);rc+=.38*k
+   zoomTo(302,238,1.48,slide(0,.94))
+  }else if(action==='count'){
+   const up=slide(.18,.44),release=slide(.445,.56)
+   held=1-slide(.43,.64);feed=slide(.51,.94)
+   cashPos=blend(stack,[38.1,21,20.8,-.27,1.28,0],up)
+   cashPos[2]+=sin(up*PI)*7-4*feed
+   grab(cashPos,1,pulse(0,.185,.45,.61),pulse(.09,.19,.434,.49))
+   r[2]+=sin(release*PI)*6+up*(1-release)*6;r[4]-=up*(1-release)*.85
+   r[1]-=up*(1-release)*3
+   count=min(total,floor(feed*total+.001));spin=feed*total*PI
+   zoomTo(711,279,2.14,slide(.19,.61))
+  }else if(action==='take'){
+   const out=slide(.25,.76)
+   cashPos=blend([35,8,3.8,-.27,0,0],outgoing?stack:[18,-25,3,.2,0,0],out)
+   cashPos[2]+=sin(PI*out)*8
+   grab(cashPos,1,pulse(0,.25,.77,1),pulse(.14,.25,.71,.85))
+   count=total;zoomTo(711,279,2.14,1-slide(.08,.66))
+  }else if(action==='print'){
+   const move=slide(.18,.42),pull=pulse(.42,.6,.74,.88),back=slide(.87,1)
+   const insertion=[-36.74,-6.65,5.15,.16,.03,0]
+   doc=blend(paper,insertion,move-back)
+   doc[0]-=1.8*pull;doc[1]+=11*pull;doc[2]+=6*sin((move-back)*PI)
+   grab(doc,-1,pulse(0,.17,.42,.57)+pulse(.71,.86,.96,1),pulse(.1,.18,.39,.48)+pulse(.8,.87,.96,1),10)
+   if(t>.17&&t<.87)l[1]-=4*pulse(.17,.36,.47,.55)
+   if(t>.18&&t<.52)l[0]+=6*pulse(.18,.36,.44,.52)
+   stamped=t>.66
+   zoomTo(167,383,1.98,pulse(.17,.47,.82,1))
+  }else if(action==='pass'){
+   const reach=slide(.17,.76),give=slide(.74,1)
+   payout=outgoing
+   if(id===11){doc=blend(paper,[-15,-33,2,.17,0,0],reach)}
+   else doc=blend(paper,[-6,34,1.24,.03,.05,0],reach)
+   doc[2]+=4.5*sin(reach*PI)
+   grab(doc,-1,pulse(.01,.17,.75,1),pulse(.085,.2,.71,.8),11.6)
+   if(outgoing){cashPos=blend(stack,[11,34,1.65,.1,0,0],reach)
+    cashPos[2]+=4.5*sin(reach*PI)
+    grab(cashPos,1,pulse(0,.17,.75,1),pulse(.1,.18,.73,.8))}
+   zoomTo(450,291,1.29,pulse(.15,.75,.83,1))
+   removed=give>.9
+  }else if(action==='receive'){
+   let k=slide(.04,.88)
+   doc=blend([-6,34,1,.08,0,0],paper,k)
+   cashPos=blend([11,34,1.3,.06,0,0],stack,k)
+   grab(doc,-1,pulse(0,.28,.72,1),pulse(.13,.26,.67,.86))
+   if(notes)grab(cashPos,1,pulse(.03,.28,.7,1),pulse(.14,.26,.68,.86))
+  }else{
+   l[0]+=lookX*.52;l[1]+=lookY*.54;r[0]+=lookX*.7;r[1]+=lookY*.79
+  }
+  camera(lookX*.92,0,lookY*.64,mag,px,py)
+  return {l,r,lc,rc,doc,cashPos,count,spin,stamped,notes,feed,removed}
+ }
+ function frame(action,t,x=0,y=0){
+  at=0
+  let {l,r,lc,rc,doc,cashPos,count,spin,stamped,notes,feed,removed}=plan(action,t,x,y)
+  const {M,F}=furniture()
+  rollers(M,spin);digit(F,count)
+  const staticEnd=at
+  shadow(-39,23,37,23);shadow(-16,22,36,13);shadow(37,16,40,39);shadow(-39,6,43,32)
+  shadow(doc[0],doc[1]-.3,27,21)
+  if(notes)shadow(cashPos[0],cashPos[1],22,14)
+  for(const h of [l,r]){shadow(h[0]+1,h[1],18,27);shadow(h[0]-sin(h[3])*10,h[1]+cos(h[3])*10,17,17)}
+  const alphaEnd=at
+  if(!removed){
+   if(action==='pass'&&id!==5&&id!==11)ticket(mat(paper),true)
+   ticket(mat(doc),stamped,action==='pass'&&id===0)
+   if(notes){
+    const numLeft=action==='count'?total-count:total
+    if(numLeft)cash(mat(cashPos),numLeft,numLeft>m?1:0)
+    if(action==='count'){
+     if(count)cash(group(M,[0,-7.6,3.78]),count,count<=n?1:0)
+     if(feed>0&&feed<1){
+      const f=feed*total-count
+      cash(group(M,[0,-4-4*f,7-3*f,0,1.05*(1-f)]),1,count<n?1:0)
+     }
+    }
+   }
+  }
+  hand(-1,l,lc);hand(1,r,rc)
+  if(gl){
+   gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.13,.06,.06,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+   gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,at),gl.DYNAMIC_DRAW)
+   gl.drawArrays(gl.TRIANGLES,0,staticEnd/8)
+   gl.enable(gl.BLEND);gl.depthMask(false)
+   gl.drawArrays(gl.TRIANGLES,staticEnd/8,(alphaEnd-staticEnd)/8)
+   gl.depthMask(true);gl.disable(gl.BLEND);gl.drawArrays(gl.TRIANGLES,alphaEnd/8,(at-alphaEnd)/8)
+  }else softwareFrame(staticEnd,alphaEnd)
+  return count
+ }
+ // Fallback for computers with hardware acceleration disabled.
+ function softwareFrame(lo,hi){
+  if(!context){
+   context=canvas.getContext('2d')
+   if(!canvas.dataset?.preview){canvas.width=800;canvas.height=450}
+   software={image:context.createImageData(canvas.width,canvas.height),depth:new Float32Array(canvas.width*canvas.height)}
+  }
+  const {image,depth}=software,W=canvas.width,H=canvas.height,ratio=W/900,d=data,pix=image.data
+  depth.fill(0)
+  for(let i=0;i<at;i+=24){
+   const ax=d[i]*ratio,ay=d[i+1]*ratio,bx=d[i+8]*ratio,by=d[i+9]*ratio,cx=d[i+16]*ratio,cy=d[i+17]*ratio
+   const x0=max(0,Math.ceil(min(ax,bx,cx))),x1=min(W-1,floor(max(ax,bx,cx))),y0=max(0,Math.ceil(min(ay,by,cy))),y1=min(H-1,floor(max(ay,by,cy)))
+   if(x0>x1||y0>y1)continue
+   const v=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy)
+   if(abs(v)<.001)continue
+   const s=(by-cy)/v,t=(cx-bx)/v,h=(cy-ay)/v,j=(ax-cx)/v
+   const A=1/d[i+2],B=1/d[i+10],C=1/d[i+18],tex=d[i+6]>=0
+   for(let y=y0;y<=y1;y++){
+    let a=s*(x0-cx)+t*(y-cy),b=h*(x0-cx)+j*(y-cy)
+    for(let x=x0;x<=x1;x++,a+=s,b+=h){
+     let c=1-a-b
+     if(a<-.00001||b<-.00001||c<-.00001)continue
+     let p=y*W+x,q=p*4,aa=a*A,bb=b*B,cc=c*C,inv=aa+bb+cc
+     if(inv<depth[p])continue
+     let k=0
+     if(tex){
+      const u=(aa*d[i+6]+bb*d[i+14]+cc*d[i+22])/inv,v=(aa*d[i+7]+bb*d[i+15]+cc*d[i+23])/inv
+      k=((v*2048|0)*2048+(u*2048|0))*4
+     }
+     if(tex&&texture[k+3]===0)continue; if(i>=lo&&i<hi){
+      const alpha=texture[k+3]/255
+      for(let f=0;f<3;f++)pix[q+f]=mix(pix[q+f],texture[k+f],alpha)
+     }else{
+      depth[p]=inv
+      for(let f=0;f<3;f++)pix[q+f]=(tex?texture[k+f]:255)*(aa*d[i+3+f]+bb*d[i+11+f]+cc*d[i+19+f])/inv
+     }
+     pix[q+3]=255
+    }
+   }
+  }
+  context.putImageData(image,0,0)
+ }
+ return {frame,gl:!!gl,dispose(){if(gl){gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program)}}}
+}
+
+
+</script><script>
+// fx.js
+// All effects are generated at the point of contact. No audio downloads or microphone.
+const foley=(()=>{
+ let ctx,out,noise,on=true
+ try{on=localStorage.getItem('bw.mute')!=='yes'}catch{}
+ function enable(){
+  const AC=window.AudioContext||window.webkitAudioContext
+  if(!AC||!on)return
+  try{
+   if(!ctx){
+    ctx=new AC();noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate)
+    const d=noise.getChannelData(0)
+    for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1
+   }
+   if(!out){out=ctx.createGain();out.gain.value=.31;out.connect(ctx.destination)}
+   if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+  }catch{on=false}
+ }
+ function silence(){if(out){out.disconnect();out=null}}
+ function event(type,f,h,d,level,delay=0){
+  if(!on||!out)return
+  const t=ctx.currentTime+delay,g=ctx.createGain(),buf=type==='noise'
+  const src=buf?ctx.createBufferSource():ctx.createOscillator()
+  let node=src
+  if(buf){src.buffer=noise;node=ctx.createBiquadFilter();node.type='bandpass';node.Q.value=.85;src.connect(node)}
+  else src.type=type
+  node.frequency.setValueAtTime(f,t);node.frequency.exponentialRampToValueAtTime(h,t+d)
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(level,t+Math.min(.018,d*.12))
+  g.gain.exponentialRampToValueAtTime(.0001,t+d)
+  node.connect(g);g.connect(out)
+  if(buf)src.start(t,Math.random()*.3);else src.start(t)
+  src.stop(t+d+.01)
+ }
+ const rustle=(delay=0)=>{event('noise',1500,5300,.24,.32,delay);event('noise',4000,890,.31,.25,delay+.075)}
+ function tap(delay=0){event('noise',2600,430,.057,.53,delay);event('sine',350,83,.1,.28,delay)}
+ function fx(k){
+  if(!out)return
+  if(k==='tap')tap()
+  if(k==='paper')rustle()
+  if(k==='down'){tap();rustle(.012)}
+  if(k==='bill'){event('noise',5400,810,.073,.52);event('triangle',275,98,.061,.25,.012)}
+  if(k==='motor'){
+   event('triangle',70,179,.76,.16);event('noise',308,1250,.92,.28)
+   for(let i=0;i<12;i++){event('noise',620,440,.32,.14,i*.102);event('triangle',170+i*4,143,.29,.065,i*.102)}
+  }
+  if(k==='print'){
+   event('noise',230,1330,.47,.32);event('triangle',175,355,.42,.16)
+   for(let j=0;j<3;j++){
+    const s=.24+j*.194
+    event('sawtooth',j===1?490:285,j===1?285:490,.19,.045,s)
+    for(let i=0;i<9;i++)event('noise',1800,720,.041,.34,s+i*.015)
+   }
+   event('triangle',364,115,.37,.16,.815);rustle(.89)
+  }
+  if(k==='beep')event('sine',1174,1174,.16,.125)
+  if(k==='error')event('triangle',229,143,.27,.17)
+ }
+ function toggle(){
+  on=!on
+  if(on){enable();fx('beep')}else silence()
+  try{localStorage.setItem('bw.mute',on?'no':'yes')}catch{}
+  $('#audioBtn').outerHTML=button()
+ }
+ function button(){
+  return `<button class="exit" id="audioBtn" aria-label="Sound" aria-pressed="${on}" title="Turn sound ${on?'off':'on'}" onclick="foley.toggle()"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M3 9H7L12 5V19L7 15H3Z${on?' M16 9Q19 12 16 15 M19 6Q25 12 19 18':' M16 10L21 15 M21 10L16 15'}"/></svg><span>Sound ${on?'on':'off'}</span></button>`
+ }
+ return {enable,silence,fx,toggle,button}
+})()
+const motion={
+ receive:[970,[.18,'paper'],[.77,'down']],
+ inspect:[1090,[.23,'paper'],[.87,'down']],
+ keys:[660,[.47,'tap'],[.72,'tap']],
+ count:[3180,[.17,'paper'],[.44,'down'],[.49,'motor'],[.951,'beep']],
+ take:[1060,[.25,'paper'],[.74,'down']],
+ print:[2930,[.16,'paper'],[.404,'tap'],[.438,'print'],[.885,'paper']],
+ pass:[1350,[.16,'paper'],[.73,'down']]
+}
+let rig,view,focusFrame,playing,roomImage
+function endDesk(){
+ if(playing)cancelAnimationFrame(playing.raf)
+ if(focusFrame)cancelAnimationFrame(focusFrame)
+ playing=focusFrame=carry=null;foley.silence()
+ if(rig){rig.dispose();rig=null}
+}
+const stillMode=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+function mountDesk(){
+ if(!document.createElement||!window.requestAnimationFrame)return
+ const s=sim,desk=$('.desk')
+ if(['count','printer'].includes(phase()))desk.classList.add('movable')
+ if(rig){
+  desk.prepend(view);rig.frame('idle',0);return
+ }
+ if(!roomImage){
+  roomImage=new Image()
+  const src=getComputedStyle(document.documentElement).getPropertyValue('--scene').trim()
+  roomImage.src=src.slice(4,-1).replace(/^["']|["']$/g,'')||'assets/'+'counter.webp'
+ }
+ const ready=()=>{
+  if(s!==sim||!desk.isConnected)return
+  try{
+   if(!view){
+    view=document.createElement('canvas');view.width=1440;view.height=810
+    view.onpointerdown=pick;view.onpointermove=lift;view.onpointerup=view.onpointercancel=drop
+    view.setAttribute('aria-label','First-person view of the Crestworth Bank training counter')
+   }
+   rig=workstation(view,roomImage,s)
+   rig.frame('idle',0);desk.prepend(view)
+   if(!s.pos&&!$('#modal').open)play('receive')
+  }catch(e){rig=null;view=null;console.warn('Switching to still workstation',e)}
+ }
+ if(roomImage.complete&&roomImage.naturalWidth)ready()
+ else roomImage.addEventListener('load',ready,{once:true})
+}
+function tilt(e){
+ if(!rig||carry||playing||stillMode()||e.pointerType!=='mouse'||focusFrame)return
+ const r=e.currentTarget.getBoundingClientRect()
+ focusFrame=requestAnimationFrame(()=>{focusFrame=null;if(!playing&&!carry&&rig)rig.frame('idle',0,(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)})
+}
+function play(name,done=()=>{},from=0){
+ if(playing)return
+ const [duration,...sounds]=motion[name],s=sim
+ if(!rig||stillMode()){if(name!=='receive')foley.fx(name==='count'?'beep':name==='print'?'print':sounds[0][1]);return done()}
+ const a=playing={since:Date.now(),raf:0},host=$('.studio')
+ host.classList.add('busy')
+ let prev=from,bills=0
+ const run=()=>{
+  if(playing!==a||s!==sim)return
+  const t=Math.min(1,from+(Date.now()-a.since)/duration)
+  let n=rig.frame(name,t)
+  for(let [at,sound] of sounds)if(at>prev&&at<=t)foley.fx(sound)
+  if(name==='count'&&n>bills)foley.fx('bill')
+  bills=n;prev=t
+  if(t<1){a.raf=requestAnimationFrame(run);return}
+  s.start+=Date.now()-a.since
+  playing=null;host.classList.remove('busy')
+  done()
+ }
+ run()
+}
+function deskTap(e){
+ const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
+ if(playing||Date.now()<ignoreTap||e.target.closest('button'))return
+ if(x<.37&&y<.57&&y>.14)use('pc')
+ else if(x<.27&&y>=.57)use('printer')
+ else if((x>.715&&y>.29&&y<.8)||(x>.52&&x<.7&&y>.65&&y<.83&&phase()==='count'))use('count')
+ else if(x>.31&&x<.54&&y>.65&&y<.88)use(phase()==='printer'?'printer':'docs')
+ else if(x>.38&&x<.64&&y<.57&&phase()==='finish')use('finish')
+}
+
+// Scrub the reach and lift with the pointer. Releasing near a machine starts its feed cycle.
+let carry=null,ignoreTap=0
+function pick(e){
+ if(playing||!rig||e.button!==0||!e.isPrimary||stillMode())return
+ const b=view.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height
+ const cash=phase()==='count'&&x>.52&&x<.71&&y>.66&&y<.82
+ const paper=phase()==='printer'&&x>.31&&x<.53&&y>.66&&y<.88
+ if(!cash&&!paper)return
+ foley.enable()
+ view.setPointerCapture(e.pointerId)
+ carry={id:e.pointerId,x,y,b,name:cash?'count':'print',progress:0}
+}
+function lift(e){
+ const a=carry
+ if(!a||a.id!==e.pointerId)return
+ const x=(e.clientX-a.b.left)/a.b.width-a.x,y=(e.clientY-a.b.top)/a.b.height-a.y
+ if(!a.moved&&Math.hypot(x,y)<.015)return
+ if(!a.moved){foley.fx('paper');$('.desk').classList.add('holding');a.moved=true}
+ a.progress=Math.min(1,Math.max(0,a.name==='count'?(x*.24-y*.29)/.142:-x/.29))
+ rig.frame(a.name,.18+a.progress*(a.name==='count'?.26:.23))
+}
+function drop(e){
+ const a=carry
+ if(!a||a.id!==e.pointerId)return
+ carry=null
+ if(!a.moved)return
+ $('.desk').classList.remove('holding')
+ ignoreTap=Date.now()+240
+ if(a.progress>.62&&e.type==='pointerup'){
+  play(a.name,a.name==='count'?counter:printer,.18+a.progress*(a.name==='count'?.26:.23))
+ }else rig.frame('idle',0)
+}
+
+</script><script>
 // shift.js
 // Scenario engine. Each attempt starts with an isolated journal and simulated till.
 const operations=['Cash deposit','Cash withdrawal','Passbook update','Utility bill','Card payment','Funds transfer','Close account','Balance till']
 const toolsAtDesk={docs:['Documents','FileText'],pc:['TellerPro','Monitor'],count:['Note counter','Banknote'],printer:['Printer','Printer'],finish:['Handover','HandCoins']}
-const hints={docs:'Inspect the signed request and compare the documents.',pc:'Open TellerPro and select the transaction.',count:'Use the counter to check the note total.',printer:'Insert the original into the printer.',finish:'Choose what to file and what to return.',verify:'Compare the signature in TellerPro.',approve:'Request officer review in TellerPro and wait.',post:'Confirm the entry in TellerPro.',balance:'Reconcile the shift in TellerPro.'}
+const hints={docs:'Inspect the signed request and compare the documents.',pc:'Open TellerPro and select the transaction.',count:'Drag the notes to the counter or tap the bundle.',printer:'Drag the document to the printer or tap it.',finish:'Choose what to file and what to return.',verify:'Compare the signature in TellerPro.',approve:'Request officer review in TellerPro and wait.',post:'Confirm the entry in TellerPro.',balance:'Reconcile the shift in TellerPro.'}
 const toolFor=s=>['verify','approve','post','balance'].includes(s)?'pc':s
 let clock
 function start(id,timed=false){
- closeModal();clearInterval(clock)
+ endDesk();foley.enable();closeModal();clearInterval(clock)
  const [title,brief,ic,amount]=scenarios[id],op=[0,1,1,1,1,2,3,4,5,6,7,0][id]
  const incoming=[0,3,4].includes(op),outgoing=[1,6].includes(op),book=id===1||id===5
  const approval=id===3||op===6||(op===1&&amount>state.limit)
@@ -448,34 +1079,31 @@ function start(id,timed=false){
 const phase=()=>sim.sequence[sim.pos]
 function tick(){
  if(!sim)return clearInterval(clock)
- let elapsed=Math.floor((Date.now()-sim.start)/1000),timed=sim.mode==='Assessment',t=timed?180-elapsed:elapsed
+ let elapsed=Math.floor(((playing?playing.since:Date.now())-sim.start)/1000),timed=sim.mode==='Assessment',t=timed?180-elapsed:elapsed
  if(timed&&t<=0)return finish(false,'Time expired. Review the missed steps and try again.')
  document.querySelectorAll('.time').forEach(n=>n.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0'))
 }
 function scene(){
  const {id,title,pos,mode,sequence,amount,op,outgoing}=sim,s=phase(),active=toolFor(s),guided=mode==='Practice'
  const control=(k,cls)=>btn(toolsAtDesk[k][0],`use('${k}')`,toolsAtDesk[k][1],cls+(guided&&active===k?' current':''))
- $('#app').innerHTML=`<div class="studio"><div class="bar row">${btn('Exit',"leave()",'ArrowLeft','exit')}<b class="grow">${title}</b><span>${mode}</span>${ico('Timer')}<b class="time"></b></div>
- <div class="stage3"><div class="desk" onpointermove="tilt(event)">
- <div class="room"></div><div class="mat"><div class="paper ${outgoing?'blue':''}">Crestworth Bank<hr>${operations[op]}<br><em>${amount?'Rs. '+money(amount):'Training record'}</em><hr><em>N. Silva</em></div>
- ${(sim.incoming||outgoing&&sim.posted)?`<div class="bundle">${[0,1,2,3,4].map(n=>`<i style="transform:translateZ(${n*2}px)">TRAINING · LKR<br>1000</i>`).join('')}</div>`:''}</div>
+ $('#app').innerHTML=`<div class="studio"><div class="bar row">${btn('Exit',"leave()",'ArrowLeft','exit')}<b class="grow">${title}</b>${foley.button()}<span>${mode}</span>${ico('Timer')}<b class="time"></b></div>
+ <div class="stage3"><div class="desk" onpointermove="tilt(event)" onclick="deskTap(event)">
+ <div class="room"></div>
+ ${s==='count'?'<button class="hot cashGrip" aria-label="Load cash" onclick="use(\'count\')">'+ico('Banknote',18)+'</button>' : s==='finish'?control('finish','hot exchange'):''}
  ${['pc','printer','docs','count'].map(k=>control(k,'hot '+k)).join('')}</div></div>
  <div class="console"><div class="row split"><div><small>COUNTER 03 &nbsp; / &nbsp; STEP ${pos+1} OF ${sequence.length}</small><h2>${guided?hints[s]:sim.brief}</h2></div>${guided?btn('Hint','hint()','Lightbulb','exit'):''}</div>
  <div class="tools">${Object.keys(toolsAtDesk).map(k=>control(k,'tool')).join('')}</div><p id="notice" role="status"></p></div></div>`
- tick()
+ tick();if(sim)mountDesk()
 }
-function tilt(e){if(e.pointerType!=='mouse')return
- const el=e.currentTarget,r=el.getBoundingClientRect()
- el.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*4}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*3}deg)`}
-function leave(){pop('Leave this attempt?',`<p>This attempt will be discarded. Completed activities are saved.</p><div class="actions">${btn('Keep practising','closeModal()')}${btn('Leave',"go('Virtual branch')",'','btn light')}</div>`)}
-function hint(){pop('Counter guide','<p>'+sim.sequence.map((s,i)=>(i<sim.pos?'✓ ':i===sim.pos?'→ ':'')+hints[s]).join('<br>')+'</p>'+btn('Continue','closeModal()'))}
+function leave(){if(playing||carry)return;pop('Leave this attempt?',`<p>This attempt will be discarded. Completed activities are saved.</p><div class="actions">${btn('Keep practising','closeModal()')}${btn('Leave',"go('Virtual branch')",'','btn light')}</div>`)}
+function hint(){if(playing||carry)return;pop('Counter guide','<p>'+sim.sequence.map((s,i)=>(i<sim.pos?'✓ ':i===sim.pos?'→ ':'')+hints[s]).join('<br>')+'</p>'+btn('Continue','closeModal()'))}
 function advance(msg){
  const s=sim; s.log.push(msg);s.pos++;closeModal()
  if(s.pos===s.sequence.length)return finish(true)
  scene();if($('#notice'))$('#notice').textContent=msg
 }
 function wrong(msg,critical=false){
- sim.errors.push(msg)
+ foley.fx('error');sim.errors.push(msg)
  if(critical&&sim.mode==='Assessment')return finish(false)
  const n=$('#error')||$('#notice');if(n){n.textContent=msg;n.scrollIntoView({block:'nearest'})}
 }
@@ -483,9 +1111,12 @@ function panel(title,body,classic=false){
  pop(title+`<span class="time"></span>`,body+'<div id="error" role="alert"></div>',classic?'legacy':'');tick()
 }
 function use(k){
- if(k==='docs')return documentsAtDesk()
+ if(playing||carry||!sim)return
+ foley.enable()
+ if(k==='docs')return play('inspect',documentsAtDesk)
  if(toolFor(phase())!==k){$('#notice').textContent=sim.mode==='Practice'?hints[phase()]:'That station is unavailable at this stage.';return}
- ;({count:counter,pc:teller,printer:printer,finish:handover})[k]()
+ if(k==='finish')return handover()
+ play({count:'count',pc:'keys',printer:'print'}[k],{count:counter,pc:teller,printer:printer}[k])
 }
 const signedName=()=>sim.id===4?'K. Wimal':'N. Silva'
 function slip(stamp=false){
@@ -509,19 +1140,10 @@ function documentsAtDesk(){
 }
 function counter(){
  const a=sim.amount,n=Math.floor(a/5000)-1,m=(a-n*5000)/1000
- panel('Currency counter',`<div class="perspective"><div class="machine"><div class="top"></div><div class="side"></div><div class="face"><b id="lcd">000</b><div class="slot"></div></div><div class="note">TRAINING &nbsp; LKR</div></div></div>
- <div id="countform">${btn(sim.incoming?'Load customer notes':'Load payout notes',`countNotes(${n},${m})`,'Banknote')}</div>`)
+ panel('Currency counter',`<div class="countResult"><small>COUNT COMPLETE</small><strong>${String(n+m).padStart(3,'0')}</strong>notes</div>
+ <p>5,000 × ${n} notes &nbsp; + &nbsp; 1,000 × ${m} notes</p><form onsubmit="counted(event)">${field('Total counted (LKR)','amount') }${btn('Confirm count','','Check')}</form>`)
 }
-function countNotes(n,m){
- const node=$('#countform');node.innerHTML='Counting…';$('.machine').classList.add('running')
- let i=0,interval=setInterval(()=>{
- if(!node.isConnected)return clearInterval(interval)
- $('#lcd').textContent=String(++i).padStart(3,'0')
- if(i>=n+m){clearInterval(interval);$('.machine').classList.remove('running')
- node.innerHTML=`<p>5,000 × ${n} notes &nbsp; + &nbsp; 1,000 × ${m} notes</p><form onsubmit="counted(event)">${field('Total counted (LKR)','amount') }${btn('Confirm count','','Check')}</form>`}
- },100)
-}
-function counted(e){e.preventDefault();if(+e.target.elements.amount.value!==sim.amount)return wrong('Count and request differ. Check the denomination totals.');advance('Cash reconciled · LKR '+money(sim.amount))}
+function counted(e){e.preventDefault();if(+e.target.elements.amount.value!==sim.amount)return wrong('Count and request differ. Check the denomination totals.');closeModal();play('take',()=>advance('Cash reconciled · LKR '+money(sim.amount)))}
 const field=(label,name,type='number',val='')=>`<label>${label}<input name="${name}" type="${type}" required autocomplete="off" value="${esc(val)}" ${type==='number'?'min="0" inputmode="numeric"':''}></label>`
 function teller(){
  const s=sim
@@ -566,11 +1188,7 @@ function enterTransaction(e){
  advance('Entry validated.')
 }
 function printer(){
- panel(sim.id===5?'Passbook printer':'Slip printer',`<div class="printerunit"><b>CRESTWORTH · 03</b><div></div></div><div id="printout">${slip()}</div><div class="actions" id="printbtn">${btn(sim.id===5?'Insert book':'Insert original','printSlip()','Printer')}</div>`)
-}
-function printSlip(){
- const p=$('#printout');p.classList.add('feed');$('#printbtn').innerHTML='Printing…'
- setTimeout(()=>{if(!p.isConnected)return;p.innerHTML=slip(true);$('#printbtn').innerHTML=btn('Check & remove',"advance('Printing complete.')",'Check')},900)
+ panel(sim.id===5?'Passbook printer':'Slip printer',slip(true)+btn('Check & remove',"advance('Printing complete.')",'Check'))
 }
 function handover(){
  const {id,outgoing}=sim
@@ -580,7 +1198,7 @@ function handover(){
 function chooseReturn(i){
  const {id,outgoing}=sim
  if(i!==(id===0?0:id===5?3:outgoing?4:id===11?1:5))return wrong('Check the document type and customer copy instructions.',true)
- advance('Handover complete.')
+ closeModal();play('pass',()=>advance('Handover complete.'))
 }
 function finish(done,reason=''){
  const s=sim;if(!s)return
