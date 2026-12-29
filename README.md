@@ -14,9 +14,15 @@ A banking learning management system and interactive teller simulator by **Manuk
 
 - Seven short lessons, a captioned walkthrough, a starting quiz and a randomized knowledge assessment.
 - Twelve scenarios covering deposits, withdrawals, signature exceptions, passbook printing, utilities, card payments, transfers, account closure and cash reconciliation.
-- A first-person branch scene with CSS 3D objects and a classic 2D transaction interface. Timed assessments allow three minutes. Critical mistakes can end an attempt.
+- A first-person workstation with animated 3D hands, cash, slips, a counter and a printer against a fixed branch backdrop. A classic 2D transaction window keeps data entry readable. Timed assessments allow three minutes of decision time, excluding automatic movements. Critical mistakes can end an attempt.
 - Course version history, support tickets, progress analytics, CSV and print-to-PDF reports, and local xAPI statement export.
 - Complete all seven lessons, score at least 80% on the knowledge quiz and pass the timed deposit and withdrawal practicals to unlock a printable demo certificate. Practice attempts appear in history but do not count toward certification.
+
+## At the counter
+
+Drag the bundle to the counting machine, then check the denomination breakdown and enter the total. After posting, drag the original to the printer. You can also tap an object or use the labelled station buttons. Watch the display as the notes pass through the rollers.
+
+The renderer uses WebGL with a software fallback. The Sound button remembers your preference. Paper, keys, rollers and printer impacts use browser-generated Web Audio effects. Enable reduced motion in your device settings to skip the camera and hand movements.
 
 ## Run locally
 
