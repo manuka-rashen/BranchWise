@@ -1,2 +1,31 @@
-# BranchWise
-A banking LMS with a virtual teller counter, interactive lessons, timed assessments and instructor reports. Fictional training environment by Manuka Rashen.
+# BranchWise · Cash Counter Academy
+
+[**Launch the live demo**](https://manuka-rashen.github.io/BranchWise/)
+
+A banking learning management system and interactive teller simulator by **Manuka Rashen**. Crestworth Bank, the customer records and the operating rules are fictional. This independent portfolio project is for practice only.
+
+## Try the three workspaces
+
+1. **Learner** — Open **Launch simulator → Cash deposit → Practise**. Read the signed slip, count the notes, enter the account and amount in TellerPro, validate the original and decide which copy to return.
+2. **Instructor** — Switch roles using the profile menu. Add a quiz question, publish a lesson to a learner, and review skills to revisit.
+3. **Administrator** — Enrol a fictional profile, preview a mock HR CSV, set an approval threshold and export reports. Use the profile menu to return to the learner view.
+
+## What's inside
+
+- Seven short lessons, a captioned walkthrough, a starting quiz and a randomized knowledge assessment.
+- Twelve scenarios covering deposits, withdrawals, signature exceptions, passbook printing, utilities, card payments, transfers, account closure and cash reconciliation.
+- A first-person branch scene with CSS 3D objects and a classic 2D transaction interface. Timed assessments allow three minutes. Critical mistakes can end an attempt.
+- Course version history, support tickets, progress analytics, CSV and print-to-PDF reports, and local xAPI statement export.
+- Complete all seven lessons, score at least 80% on the knowledge quiz and pass the timed deposit and withdrawal practicals to unlock a printable demo certificate. Practice attempts appear in history but do not count toward certification.
+
+## Run locally
+
+Download **index.html** and open it in a modern browser. Styles, JavaScript, fonts, branch artwork and the short video are embedded. No build process, external services or access keys are required.
+
+## Demo boundaries
+
+This is a single-browser prototype. Profiles and training data use local storage. Roles simulate different workspaces and do not enforce secure access. The officer response is simulated, the companion searches the training manual by keyword, and the activity export does not send records to a learning record store. Use fictional information only. This is not a bank application or an official training policy.
+
+## Credits
+
+Design and development by Manuka Rashen with AI assistance. The fictional branch artwork was AI-generated. DM Sans and Caveat are distributed under the SIL Open Font License. Lucide icons and font notices are included in the HTML.
