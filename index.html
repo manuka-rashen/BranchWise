@@ -150,39 +150,73 @@ dialog .time{display:inline-block;font:14px monospace;margin-left:14px}#error:no
 
 </style>
 <style>
-.manualHead,.manualHead .row,.readerBar,.bookFoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.manualHead{margin-bottom:20px;color:var(--grey);font-size:14px}.manualHead h1{margin:0 0 3px;color:var(--ink)}
-.library{display:grid;grid-template-columns:clamp(224px,21vw,290px) minmax(0,1fr);gap:20px;align-items:start}
-.toc,#reading{border:1px solid #e4dfe0;border-radius:15px;background:#fff;box-shadow:0 4px 15px #3c152006;min-width:0}
-.toc{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;padding:17px 12px;scrollbar-width:thin}
-.toc h2{font-size:18px;padding:0 8px}.toc label{position:relative;margin:12px 4px}.toc label svg{position:absolute;left:10px;top:13px;color:#716771}.toc input{margin:0;padding:9px 6px 9px 33px;font-size:15px}
-#tocList button{width:100%;justify-content:start;align-items:baseline;padding:12px 9px;font-size:14px;border-radius:8px;gap:11px}
-#tocList button span{font-size:12px;color:#726670;font-variant-numeric:tabular-nums}#tocList button:hover{background:#faf6f6}
-#tocList button[aria-current]{background:#faedf0;font-weight:bold;color:var(--red)}
-#tocList button[aria-current] span{color:var(--red)}
-.readerBar,.bookFoot{padding:10px 16px;background:#fff;border-bottom:1px solid #e8e3e4;font-size:14px;border-radius:14px 14px 0 0}
-.readerBar{position:sticky;top:0;z-index:2;gap:3px;color:#49333e;box-shadow:0 4px 10px #24171b04}
-.readerBar .row{gap:4px}.readerBar button{min-height:35px;min-width:35px;padding:5px 8px;border-radius:7px;font-weight:bold;gap:6px}
-.readerBar button:enabled:hover,.readerBar button[aria-pressed=true]{background:#f8eeee;color:var(--red)}
-#fontDown,#fontUp{font-size:16px;letter-spacing:-.05em}.readerBar .downloadOne{color:var(--red);background:#fcf1f4}
-.bookFoot{border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px;padding:17px 22px}
-#leaf{max-width:810px;padding:clamp(26px,3vw,48px);margin:auto;line-height:1.66;overflow-wrap:anywhere}
-.guideMeta{font-size:12px;font-weight:bold;letter-spacing:1.6px;color:var(--red)}
-#leaf h2{font:700 2.12em/1.12 Georgia,serif;letter-spacing:-.035em;margin:10px 0;outline:none}
-#leaf p{color:#3b3740;margin:5px 0 0}#leaf .aim{color:#665966;margin-bottom:1.55em;padding-bottom:1.25em;border-bottom:1px solid var(--line)}
-.guideStep{display:grid;grid-template-columns:1.8em 1fr;gap:.8em;margin:1.2em 0}
-.guideStep>span{border-radius:50%;width:2em;height:2em;font-size:.84em;font-weight:700;display:grid;place-items:center;background:#761133;color:white}
-.guideStep h3{font-size:1.12em;line-height:1.5;color:#741031;margin:0;letter-spacing:-.02em}
-#leaf table{font-size:.94em;background:#faf6f6;margin:1.6em 0;border-radius:0 0 9px 9px;table-layout:fixed}
-#leaf caption{text-align:left;padding:.72em 1em;border-radius:9px 9px 0 0;background:#452032;color:#ffe3ae;font-weight:700}
-#leaf td,#leaf th{white-space:normal;padding:.66em 1em;background:transparent}#leaf th{font-weight:400}#leaf td{font-weight:bold;text-align:right;color:#701231}
-.bookTip{border-radius:10px;background:#edf7f3;padding:1em 1.25em;color:#25483e}.bookTip b{display:block;color:#10614e;margin-bottom:4px}
-#leaf .limitNote{font-size:.86em;margin:15px 0}.bookEnd{font-size:13px;color:#726772;margin-top:27px}
-#mobileTopic,.wide .toc{display:none}.library.wide{grid-template-columns:minmax(0,1fr)}.wide #reading{width:min(100%,940px);margin:auto}
-@media(max-width:1160px){.library{gap:12px}.readerBar{padding:9px}.readerBar .downloadOne span{display:none}.toc{padding:14px 7px}}
-@media(max-width:770px){.library{display:flex;flex-direction:column}.toc{position:static;width:100%;max-height:none;padding:0;border:0;background:none;box-shadow:none}.toc h2,#focusBook{display:none}.toc label{margin:0}.toc input{font-size:16px}.toc:has(input:placeholder-shown) #tocList{display:none}#tocList{max-height:200px;overflow:auto;background:white}#reading{width:100%}#mobileTopic{display:block;width:calc(100% - 28px);margin:14px auto 0}#leaf{padding:22px 16px}#leaf h2{font-size:1.75em}.guideStep{grid-template-columns:1.5em 1fr;gap:.5em}.guideStep>span{font-size:.72em}#leaf td,#leaf th{padding:.6em}.readerBar .downloadOne span{display:inline}.readerBar .row{gap:2px}.manualHead .row{gap:7px}.manualHead .btn{font-size:13px;padding:9px 11px}}
-@media(max-width:370px){.readerBar .downloadOne span{display:none}.manualHead .btn svg{display:none}}
-@media print{.toc,.readerBar,.bookFoot,.manualHead,#mobileTopic{display:none!important}.library{display:block}#reading{border:0;box-shadow:none}#leaf{padding:0;font-size:12pt!important}.guideStep,table,.bookTip{break-inside:avoid}}
+#library{--paper:#fffaf0;--bookInk:#3c302c;--binding:#69142b;max-width:1240px;margin:auto}
+main:has(#library){background:radial-gradient(ellipse at center top,#fffefa,#f2eeeb);min-height:100dvh}
+main:has(#library) .stage{padding:20px clamp(16px,2.7vw,42px)}
+.manualHead,.readerBar,.underBook,.bookSettings,.bookNav,.folio,.runningHead,.bookActions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.manualHead h1{margin:0}.manualHead .btn{min-height:38px;font-size:13px;padding:9px 13px}
+.readerBar{position:sticky;top:0;z-index:3;background:#fffdfaee;backdrop-filter:blur(12px);border:1px solid #e2dad1;border-radius:12px;margin:16px 0 14px;display:grid;grid-template-columns:1fr auto 1fr;padding:6px 12px;color:#553948}
+.readerBar button,.readerBar summary,.underBook button{font-size:14px;font-weight:bold;gap:7px;min-width:33px;min-height:33px;padding:6px;border-radius:6px}
+.readerBar button:hover,.readerBar summary:hover,.readerBar button[aria-pressed=true]{background:#f6e8e9;color:var(--red)}
+.readerBar summary{display:inline-flex;align-items:center;margin:0;list-style:none}.readerBar summary::-webkit-details-marker{display:none}
+.readerBar details{position:relative;width:max-content}.bookNav{font-size:14px;font-variant-numeric:tabular-nums}.bookNav button{color:var(--red);background:#f7efed;border-radius:50%}
+.bookSettings{justify-content:end;gap:3px}#focusBook{margin-left:5px;border-left:1px solid #eddfdf;padding-left:11px;border-radius:0}
+.toc{position:absolute;z-index:5;left:-10px;top:calc(100% + 8px);background:white;box-shadow:0 18px 35px #2e12202b;width:min(334px,85vw);border:1px solid #e8e0db;border-radius:11px;padding:12px}
+.toc label{position:relative;margin:0 0 7px}.toc label svg{position:absolute;left:10px;top:13px}.toc input{margin:0;padding:9px 6px 9px 33px;font-size:16px}
+#tocList{max-height:min(53dvh,435px);overflow:auto}
+#tocList button{width:100%;justify-content:start;align-items:baseline;padding:10px;font-weight:400;gap:13px}
+#tocList button span{font-size:12px;color:#726670;font-variant-numeric:tabular-nums}#tocList button[aria-current]{background:#faedf0;font-weight:bold;color:var(--red)}
+#reading{position:relative;isolation:isolate;margin:23px 11px 25px;perspective:2100px;color:var(--bookInk);font-size:var(--type);touch-action:pan-y pinch-zoom}
+#reading:before{content:'';position:absolute;inset:-9px -11px -14px;border-radius:13px 16px 18px 14px;background:linear-gradient(90deg,#65142a,#8e2941 45%,#491120 49.6%,#390618 50%,#77162e 53%,#79102a);box-shadow:0 12px 26px #4d291e32,0 3px 0 #3e0414,inset 0 1px 2px #edb997;pointer-events:none}
+.spread{display:grid;position:relative;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:6px;box-shadow:0 2px #aa9881,0 3px #fff8de,0 4px #bdb1a0,0 6px #f9eddc,0 7px #8f7e66,0 9px 8px #27111488}
+.leaf{position:relative;display:flex;flex-direction:column;background-color:var(--paper);padding:1.35em clamp(24px,2.6vw,46px) 1.1em;line-height:1.49;overflow-wrap:anywhere;min-width:0}
+.verso{border-radius:5px 16px 0 6px;background-image:linear-gradient(94deg,#e8d7b559 0%,transparent 9%,#fffffc77 73%,#baa37614 90%,#74593144 98%,#3e280f70);padding-right:clamp(30px,3vw,48px)}
+.recto{border-radius:16px 5px 7px 0;background-image:linear-gradient(88deg,#3e280f63,#65442833 2%,#a57c4e0c 9%,#fffefa66 37%,transparent 94%,#eddbb952);padding-left:clamp(30px,3vw,48px)}
+.leaf:after{position:absolute;inset:0;content:'';border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(5deg,#946f3606 0 1px,transparent 1px 4px),linear-gradient(90deg,transparent,#301410);opacity:var(--shade,0)}
+.runningHead,.guideMeta,.folio{letter-spacing:.13em;text-transform:uppercase;font-size:.63em;font-weight:bold;color:#85684b;line-height:1.4}
+.runningHead{border-bottom:1px solid #d7c5a6;padding-bottom:10px;margin-bottom:1.85em;min-height:28px}
+.runningHead span{display:flex;align-items:center;gap:8px}
+.recto .runningHead{padding-right:35px}
+.recto .runningHead:after{content:'';position:absolute;right:7%;top:-6px;width:22px;height:46px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);background:linear-gradient(90deg,#73122c,#9d2541 50%,#71142c)}
+.guideMeta{color:#8a1938;font-weight:700;letter-spacing:.16em}
+.leaf h2{font:bold 1.96em/1.08 Georgia,serif;letter-spacing:-.035em;color:#521327;margin:.24em 0 .3em}
+.leaf p{font:1em/1.48 Georgia,serif;color:#3c302c;margin:.24em 0 0}
+.leaf .aim{font:italic 1.06em/1.4 Georgia,serif;color:#705641;margin:0 0 .98em}
+.guideStep{display:grid;grid-template-columns:1.39em minmax(0,1fr);gap:.57em;margin-bottom:1.03em}
+.guideStep>span{border-radius:50%;width:1.9em;height:1.9em;font-size:.74em;font-weight:700;display:grid;place-items:center;background:#761133;color:white}
+.guideStep h3{font-size:.97em;line-height:1.45;color:#721632;margin:0;letter-spacing:-.012em}
+.leaf table{font-size:.85em;background:#f4ebd9;margin:0 0 1.1em;table-layout:fixed;line-height:1.35}
+.leaf caption{text-align:left;padding:.65em .9em;border-radius:5px 5px 0 0;background:#582335;color:#fff1ce;font-weight:700}
+.leaf td,.leaf th{white-space:normal;padding:.52em .85em;background:transparent;border-color:#e1d4be}.leaf th{font-weight:400}.leaf td{font-weight:bold;text-align:right;color:#68152c}
+.bookTip{font:italic .96em/1.42 Georgia,serif;border-left:3px solid #bb8b40;padding:0 0 0 .88em;color:#5b442c;margin:.25em 0 .7em}.bookTip b{font:bold .72em DM,sans-serif;text-transform:uppercase;display:block;letter-spacing:.12em;color:#93621f;margin-bottom:.33em}
+.leaf .limitNote{font: .82em DM,sans-serif;margin:0 0 .8em}.bookActions{justify-content:start;gap:1.2em;flex-wrap:wrap;margin:.44em 0 .85em}.bookActions button{font-size:.82em}
+.folio{margin-top:auto;padding-top:.9em;text-transform:none;letter-spacing:.07em;font-weight:400}.folio i{background:#d3bf9f;flex:1;height:1px}.folio b{font:italic 1.23em Georgia,serif}.recto .folio{flex-direction:row-reverse}
+.curl{position:absolute;bottom:0;right:0;width:45px;height:45px;overflow:hidden;border-radius:0 0 6px 0}.verso .curl{right:auto;left:0;transform:scaleX(-1)}
+.curl:after{content:'';position:absolute;right:0;bottom:0;width:19px;height:19px;transition:all .2s;background:linear-gradient(135deg,#f9e6c4 0%,#dcc39b 40%,#fff5d6 50%,#b29c7d 52%,#fbebce 100%);border-top-left-radius:6px;box-shadow:-2px -2px 3px #57391329}
+.curl:hover:after,.curl:focus-visible:after{height:34px;width:34px}
+.turnLeaf{position:absolute;top:0;height:100%;width:50%;transform-style:preserve-3d;pointer-events:none;z-index:1;will-change:transform}
+.forwards{right:0;transform-origin:left center}.backwards{left:0;transform-origin:right center}
+.turnLeaf>.leaf,.turnLeaf>.spread{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;box-shadow:0 8px 32px #3c1f1424}
+.turnLeaf .reverse{transform:rotateY(180deg)}.turnLeaf .verso:after{transform:scaleX(-1)}
+.underBook{font-size:13px;color:#756457;padding:1px 3px}.underBook button{color:#761233}
+#library.wide{position:fixed;inset:0;overflow:auto;background:#efe9df;z-index:9;padding:20px max(18px,calc((100vw - 1160px)/2)) 30px}
+body:has(.wide#library){overflow:hidden}
+@media(max-width:790px){
+ .spread{display:block}.leaf{padding:1.2em clamp(16px,5.7vw,42px);background-image:linear-gradient(90deg,#64492f30,transparent 5%,#fffefa44 80%,#f9efd8)}
+ .verso{border-radius:3px 6px 0 0;padding-bottom:0}.recto{border-radius:0 0 6px 3px;padding-top:0}
+ .verso .folio,.recto .runningHead,.verso .curl{display:none}
+ .spread .verso .runningHead{padding-right:30px}
+ .verso .runningHead:after{content:'';position:absolute;top:-5px;right:6%;width:18px;height:37px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+ .turnLeaf{width:100%;left:0;transform-origin:0 50%}
+ .manualHead{flex-wrap:wrap}.manualHead .row{gap:6px}.manualHead .btn{font-size:13px;padding:8px 10px}
+ .readerBar{padding:5px;gap:2px}#focusBook span,.underBook span{display:none}
+ .readerBar .bookSettings,.bookNav{gap:1px}.bookNav{font-size:13px}.readerBar summary{gap:4px}.readerBar #focusBook{padding:5px;margin:0}
+ #reading{margin:19px 7px 20px;perspective:1600px}#reading:before{inset:-6px -7px -12px}
+ .leaf h2{font-size:1.72em}.leaf td,.leaf th{padding:.55em}.leaf .runningHead{font-size:10px;letter-spacing:.08em}
+}
+@media(max-width:525px){.readerBar summary span{position:absolute;clip-path:inset(100%);width:1px;overflow:hidden}.readerBar .bookNav{gap:4px}.bookNav b{white-space:nowrap}.readerBar button{min-width:29px;padding:4px}#library.wide,main:has(#library) .stage{padding:15px 10px}.manualHead .btn{padding:9px}.toc{left:-5px}.leaf h2{font-size:1.55em}}
+@media(max-width:350px){#focusBook{display:none}.manualHead .btn svg{display:none}}
+@media print{.readerBar,.underBook,.manualHead,.bookActions,.curl,#reading:before{display:none!important}.spread{display:block;box-shadow:none}#reading{margin:0;font-size:12pt}#library.wide{position:static;overflow:visible}.leaf{background:white;padding:12px}.guideStep,table,.bookTip{break-inside:avoid}}
 
 </style></head><body><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
@@ -705,65 +739,168 @@ function chapterList(){
  }).join('')||'<p>No guides found. Try “cash” or “printer”.</p>'
 }
 function filterPages(v){bookQuery=v;$('#tocList').innerHTML=chapterList()}
+
+// The printed PDFs are downloads. Chapter text is rendered locally on both sides of a leaf.
+let turning=null,swipeBook=null
 function manual(){
- readPrefs();bookQuery='';wideBook=false
- return `<div class="manualHead"><div><h1>Training manual</h1><div>Cash Counter Academy &nbsp;·&nbsp; 9 guides</div></div>
- <div class="row">${btn('Open PDF','openBookPDF(0)','FileText','btn light')}${btn('Download manual','saveDoc(0)','Download')}</div></div>
- <div class="library" id="library"><nav class="toc" aria-label="Guide contents">
- <h2>Contents</h2><label>${ico('Search',17)}<input type="search" aria-label="Search guides" placeholder="Search guides" oninput="filterPages(this.value)"></label>
- <div id="tocList">${chapterList()}</div></nav>
- <section id="reading" aria-label="Manual reader">${reading()}</section></div>`
+ readPrefs();bookQuery='';wideBook=false;turning=swipeBook=null
+ return `<section id="library" aria-label="Training manual">
+ <div class="manualHead"><h1>Training manual</h1>
+ <div class="row">${btn('Guide PDF','saveDoc(guideIndex+1)','Download','btn light')}${btn('Full manual PDF','saveDoc(0)','Download')}</div></div>
+ <div class="readerBar">
+ <details id="contentsBook"><summary>${ico('Menu',17)}<span>Contents</span></summary>
+ <nav class="toc" aria-label="Guide contents"><label>${ico('Search',17)}<input type="search" aria-label="Search guides" placeholder="Search guides" oninput="filterPages(this.value)"></label>
+ <div id="tocList">${chapterList()}</div></nav></details>
+ <div class="bookNav"><button aria-label="Previous guide" id="backBook" onclick="turnPage(guideIndex-1)" ${guideIndex?'':'disabled'}>${ico('ArrowLeft',18)}</button>
+ <b id="bookStatus" aria-live="polite">Guide ${guideIndex+1} of 9</b>
+ <button aria-label="Next guide" id="nextBook" onclick="turnPage(guideIndex+1)" ${guideIndex===8?'disabled':''}>${ico('ArrowRight',18)}</button></div>
+ <div class="bookSettings"><button id="fontDown" aria-label="Decrease text size" onclick="zoomText(-2)" ${bookSize===15?'disabled':''}>A−</button><button id="fontUp" aria-label="Increase text size" onclick="zoomText(2)" ${bookSize===23?'disabled':''}>A+</button><span class="sr" id="fontStatus" aria-live="polite"></span>
+ <button id="focusBook" aria-label="Focus mode" title="Focus mode" aria-pressed="false" onclick="toggleReading()">${ico('BookOpen',17)}<span>Focus</span></button></div></div>
+ <section id="reading" aria-label="Flipbook" style="--type:${bookSize}px" onpointerdown="bookDown(event)" onpointermove="bookMove(event)" onpointerup="bookUp(event)" onpointercancel="bookUp(event)">
+ ${reading()}</section>
+ <div class="underBook"><button onclick="turnPage(guideIndex-1)" id="backFoot" ${guideIndex?'':'disabled'}>${ico('ArrowLeft',16)} Previous</button>
+ <span>Swipe or use the arrow keys to turn pages</span>
+ <button onclick="turnPage(guideIndex+1)" id="nextFoot" ${guideIndex===8?'disabled':''}>Next ${ico('ArrowRight',16)}</button></div>
+ </section>`
 }
-function openBookPDF(n){
- if(window.navigator.pdfViewerEnabled===false)return saveDoc(n)
- window.open(pdfURL(n),'_blank','noopener')
+function reading(i=guideIndex){
+ const g=chapters[i],k=i+1
+ const step=j=>`<div class="guideStep"><span>${j+1}</span><div><h3>${esc(g.steps[j][0])}</h3><p>${esc(g.steps[j][1])}</p></div></div>`
+ const foot=right=>`<div class="folio"><b>${padBook(2*k-(right?0:1))}</b><i></i>${right?'Crestworth Bank':'Training edition'}</div>`
+ const corner=right=>chapters[i+(right?1:-1)]?`<button class="curl" aria-label="Turn page ${right?'forward':'back'}" onclick="turnPage(${i+(right?1:-1)})"></button>`:''
+ return `<article class="spread" aria-label="${esc(g.title)}">
+ <div class="leaf verso"><div class="runningHead"><span>${ico('BookOpen',16)} CASH COUNTER ACADEMY</span> ${padBook(k)}</div>
+ <div class="guideMeta">GUIDE ${padBook(k)} &nbsp; / &nbsp; LESSON ${padBook(g.lesson+1)}</div>
+ <h2 tabindex="-1">${esc(g.title)}</h2><p class="aim">${esc(g.goal)}</p>
+ ${step(0)}${step(1)}${foot(false)}${corner(false)}</div>
+ <div class="leaf recto"><div class="runningHead">BRANCHWISE <span>FIELD GUIDE</span></div>
+ ${step(2)}
+ <table><caption>${esc(g.sample)}</caption><tbody>${g.rows.map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
+ <div class="bookTip"><b>At the counter</b>${esc(g.tip)}</div>
+ ${[2,3].includes(i)?`<p class="limitNote">Current threshold &nbsp; <strong>LKR ${money(state.limit)}</strong></p>`:''}
+ <div class="bookActions">${link('Open lesson','lesson('+g.lesson+')','BookOpen')}${role==='Learner'?link('Practise','start('+g.case+')','Play'):''}</div>
+ ${foot(true)}${corner(true)}</div></article>`
 }
-function turnPage(i){
- if(!chapters[i])return
+function showPage(i){
  guideIndex=i;notePrefs()
- if(page!=='Training manual'){go('Training manual');guideIndex=i}
- $('#tocList').innerHTML=chapterList()
  $('#reading').innerHTML=reading()
- $('#readTitle').focus({preventScroll:true})
- $('#reading').scrollIntoView({block:'start'})
+ $('#tocList').innerHTML=chapterList()
+ $('#bookStatus').textContent='Guide '+(i+1)+' of 9'
+ for(const id of ['backBook','backFoot'])$('#'+id).disabled=i===0
+ for(const id of ['nextBook','nextFoot'])$('#'+id).disabled=i===8
 }
-function manualFor(lessonId){
- const i=chapters.findIndex(g=>g.lesson===lessonId)
- readPrefs();closeModal();turnPage(i)
+function manualFor(id){
+ closeModal();readPrefs();guideIndex=chapters.findIndex(g=>g.lesson===id);notePrefs()
+ if(page!=='Training manual')go('Training manual')
+ else{showPage(guideIndex);$('#library').scrollIntoView({block:'start'})}
 }
 function zoomText(d){
+ if(turning)return
  bookSize=Math.max(15,Math.min(23,bookSize+d));notePrefs()
- $('#leaf').style.fontSize=bookSize+'px'
+ $('#reading').style.setProperty('--type',bookSize+'px')
  $('#fontDown').disabled=bookSize===15;$('#fontUp').disabled=bookSize===23
  $('#fontStatus').textContent=bookSize+' pixels'
 }
 function toggleReading(){
+ if(turning)return
  wideBook=!wideBook;$('#library').classList.toggle('wide',wideBook)
  $('#focusBook').setAttribute('aria-pressed',wideBook)
- $('#focusBook').innerHTML=ico(wideBook?'Library':'BookOpen',17)+(wideBook?'Contents':'Focus')
- $('#reading').scrollIntoView({block:'start'})
+ $('#focusBook').innerHTML=ico(wideBook?'X':'BookOpen',17)+'<span>'+(wideBook?'Exit focus':'Focus')+'</span>'
+ if(wideBook)$('#library').scrollTop=0
+ else $('#library').scrollIntoView({block:'start'})
 }
-function reading(){
- const g=chapters[guideIndex],k=guideIndex+1
- const flip=(d,label)=>`<button aria-label="${label}" onclick="turnPage(${guideIndex+d})" ${!chapters[guideIndex+d]?'disabled':''}>${ico(d<0?'ArrowLeft':'ArrowRight',18)}</button>`
- return `<div class="readerBar">
- <div class="row">${flip(-1,'Previous guide')}<b>${k} / 9</b>${flip(1,'Next guide')}</div>
- <div class="row"><button id="fontDown" aria-label="Decrease text size" onclick="zoomText(-2)" ${bookSize===15?'disabled':''}>A−</button><button id="fontUp" aria-label="Increase text size" onclick="zoomText(2)" ${bookSize===23?'disabled':''}>A+</button><span class="sr" id="fontStatus" aria-live="polite"></span></div>
- <button id="focusBook" aria-pressed="${wideBook}" onclick="toggleReading()">${ico(wideBook?'Library':'BookOpen',17)}${wideBook?'Contents':'Focus'}</button>
- <button class="downloadOne" title="Download this guide as a PDF" aria-label="Download this guide as a PDF" onclick="saveDoc(${k})">${ico('Download',17)}<span>Guide PDF</span></button>
- </div>
- <select aria-label="Choose a guide" id="mobileTopic" onchange="turnPage(+this.value)">${chapters.map((q,i)=>`<option value="${i}" ${i===guideIndex?'selected':''}>${padBook(i+1)} &nbsp; ${esc(q.title)}</option>`).join('')}</select>
- <article id="leaf" style="font-size:${bookSize}px">
- <div class="guideMeta">GUIDE ${padBook(k)} &nbsp; / &nbsp; LESSON ${padBook(g.lesson+1)}</div>
- <h2 id="readTitle" tabindex="-1">${esc(g.title)}</h2><p class="aim">${esc(g.goal)}</p>
- ${g.steps.map(([a,b],i)=>`<div class="guideStep"><span>${i+1}</span><div><h3>${esc(a)}</h3><p>${esc(b)}</p></div></div>`).join('')}
- <table><caption>${esc(g.sample)}</caption><tbody>${g.rows.map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
- <div class="bookTip"><b>At the counter</b>${esc(g.tip)}</div>
- ${[2,3].includes(guideIndex)?`<p class="limitNote">Current simulator threshold &nbsp; <strong>LKR ${money(state.limit)}</strong></p>`:''}
- <div class="actions">${btn('Open lesson','lesson('+g.lesson+')','BookOpen','btn light')}${role==='Learner'?btn('Practise','start('+g.case+')','Play'):''}</div>
- <div class="bookEnd">Crestworth Bank &nbsp;·&nbsp; Fictional training procedures</div>
- </article><div class="bookFoot">${k>1?link('Previous','turnPage('+(guideIndex-1)+')','ArrowLeft'):''}<span class="grow"></span>${k<9?link('Next guide '+ico('ArrowRight',16),'turnPage('+k+')'):link('Back to first guide','turnPage(0)')}</div>`
+function turnPage(i){
+ if(turning||!chapters[i])return
+ $('#contentsBook').open=false
+ if(i===guideIndex)return
+ if(!document.createElement||!window.requestAnimationFrame||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+  showPage(i);return
+ }
+ prepareTurn(i);settleTurn(true)
 }
+function prepareTurn(i){
+ const book=$('#reading'),forward=i>guideIndex
+ const old=book.firstElementChild
+ const single=getComputedStyle(old).display!=='grid'
+ const box=document.createElement('div')
+ box.innerHTML=reading(i)
+ const next=box.firstElementChild
+ const leaf=document.createElement('div')
+ leaf.className='turnLeaf '+(forward?'forwards':'backwards')
+ const front=single?(forward?old:next):old.children[forward?1:0]
+ const back=single?null:next.children[forward?0:1]
+ for(const [face,kind] of [[front,'front'],[back,'reverse']]){
+  if(!face)continue
+  const copy=face.cloneNode(true);copy.classList.add(kind);leaf.append(copy)
+ }
+ if(!single){
+  const idx=forward?1:0
+  old.children[idx].replaceWith(next.children[idx])
+ }else if(forward)old.replaceWith(next)
+ const base=book.firstElementChild
+ base.inert=true;leaf.inert=true;book.append(leaf)
+ turning={i,book,leaf,forward,single,progress:0}
+ paintTurn(0)
+}
+function paintTurn(p){
+ const {forward,leaf,single}=turning
+ turning.progress=p
+ const angle=single?-112*(forward?p:1-p):(forward?-180:180)*p
+ leaf.style.transform='rotateY('+angle+'deg)'
+ leaf.style.setProperty('--shade',(.28*Math.sin(Math.PI*p)).toFixed(3))
+}
+function settleTurn(ok){
+ const a=turning
+ if(!a||a.settling)return
+ a.settling=true
+ const start=performance.now(),from=a.progress,to=ok?1:0,duration=Math.max(150,Math.abs(to-from)*670)
+ function draw(t){
+  if(turning!==a||!a.book.isConnected)return
+  const q=Math.min(1,Math.max(0,(t-start)/duration))
+  paintTurn(from+(to-from)*(.5-.5*Math.cos(q*Math.PI)))
+  if(q<1)return requestAnimationFrame(draw)
+  turning=null;showPage(ok?a.i:guideIndex)
+  if(ok&&a.book.getBoundingClientRect().top<-15) $('.readerBar').scrollIntoView({block:'start'})
+ }
+ requestAnimationFrame(draw)
+}
+function bookDown(e){
+ if(!e.isPrimary||e.button!==0||turning||e.target.closest('button,a'))return
+ if(e.pointerType==='mouse'&&!e.target.closest('.folio,.runningHead')&&e.target.closest('p,h2,h3,td,th,.bookTip'))return
+ swipeBook={id:e.pointerId,x:e.clientX,y:e.clientY}
+}
+function bookMove(e){
+ const a=swipeBook
+ if(!a||e.pointerId!==a.id)return
+ const dx=a.x-e.clientX,dy=a.y-e.clientY
+ if(!a.dir){
+  if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>8){swipeBook=null;return}
+  if(Math.abs(dx)<12)return
+  a.dir=Math.sign(dx)
+  if(!chapters[guideIndex+a.dir]){swipeBook=null;return}
+  e.currentTarget.setPointerCapture(a.id)
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)prepareTurn(guideIndex+a.dir)
+ }
+ a.p=Math.max(0,Math.min(1,dx*a.dir/(e.currentTarget.clientWidth*.54)))
+ if(turning)paintTurn(a.p)
+}
+function bookUp(e){
+ const a=swipeBook
+ if(!a||e.pointerId!==a.id)return
+ swipeBook=null
+ const ok=e.type==='pointerup'&&a.p>.21
+ if(turning)settleTurn(ok)
+ else if(ok)turnPage(guideIndex+a.dir)
+}
+document.addEventListener('keydown',e=>{
+ if(page!=='Training manual'||sim||$('#modal').open||e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key==='Escape'){if($('#contentsBook').open)$('#contentsBook').open=false;else if(wideBook)toggleReading();return}
+ if(e.target.matches('input,select,textarea')||swipeBook)return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turnPage(guideIndex+(e.key==='ArrowRight'?1:-1))}
+})
+document.addEventListener('click',e=>{
+ if(page==='Training manual'&&!sim&&!e.target.closest('details')&&$('#contentsBook'))$('#contentsBook').open=false
+})
 
 </script><script>
 // portal.js
@@ -779,7 +916,7 @@ function pop(title,body,c=''){
  const m=$('#modal');m.className=c;m.innerHTML=`<div class="row split"><h2>${title}</h2>${btn('<span class="sr">Close</span>','closeModal()','X','circle')}</div>${body}`
  if(!m.open)m.showModal();m.scrollTop=0
 }
-function boot(){connectLms();
+function boot(){connectLms();if(window.location?.hash==='#manual')page='Training manual';
  document.addEventListener('keydown',e=>{
   if(sim&&e.key.length===1&&e.target.tagName==='INPUT')foley.fx('tap')
  })
